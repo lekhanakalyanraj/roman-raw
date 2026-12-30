@@ -36,6 +36,7 @@ async function load() {
   async function loadOneAfterAnother() {
     while (next < contactSheets.length) {
       const i = next++;
+      contactSheets[i].fetchPriority = 'high'; // browsers put pictures outside the page last
       contactSheets[i].src = `/data/scan/${String(i).padStart(2, '0')}.webp`;
       await contactSheets[i].decode().catch(() => {}); // a missing sheet is drawn as plain squares
       markAsArrived(i);

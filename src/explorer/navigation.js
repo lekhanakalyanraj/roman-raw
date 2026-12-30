@@ -29,7 +29,7 @@ export function addNavigation(explorer) {
   explorer.showStage = (stage, { cosmicRay = null } = {}) => {
     const { number } = explorer.getState().stageVisit;
     explorer.update({ stage, stageVisit: { number: number + 1, cosmicRay } });
-    if (stage === 'sky') sky.redraw();
+    sky.setHidden(stage !== 'sky');
   };
 
   explorer.openView = view => {

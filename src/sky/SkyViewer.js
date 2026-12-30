@@ -33,6 +33,7 @@ export class SkyViewer {
     this.queue = [];
     this.arrivedTiles = [];
     this.activeRequests = 0;
+    this.isHidden = false; // while another view covers the sky, it asks for no more tiles
     this.fieldVersion = 0; // goes up when the place changes, so late tiles can be ignored
 
     this.centreX = this.centreY = field.size / 2;
@@ -387,8 +388,15 @@ export class SkyViewer {
     return tile;
   }
 
+  /** Leave the connection to the view on screen while the sky is covered. */
+  setHidden(isHidden) {
+    this.isHidden = isHidden;
+    this.loadQueuedTiles();
+    this.redraw();
+  }
+
   loadQueuedTiles() {
-    while (this.activeRequests < MAX_REQUESTS && this.queue.length) {
+    while (!this.isHidden && this.activeRequests < MAX_REQUESTS && this.queue.length) {
       const tile = this.queue.pop(); // newest first: that is where the person is looking
       if (!this.tiles.has(tile.key)) continue;
       const version = this.fieldVersion;
