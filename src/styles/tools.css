@@ -1,0 +1,693 @@
+/* Panels over the sky, scan and detector: the sight stories, the lab and its controls. */
+
+.panel {
+  position: fixed;
+  z-index: 1;
+  background: var(--paper);
+  padding: 16px;
+}
+
+.panel h2 {
+  margin-bottom: 10px;
+}
+
+input[type='range'] {
+  width: 100%;
+  margin: 6px 0;
+  accent-color: var(--ink);
+}
+
+footer {
+  font-size: 12px;
+  line-height: 1.5;
+  position: fixed;
+  left: var(--edge);
+  right: var(--edge);
+  bottom: 14px;
+  color: #fff;
+  text-shadow: 0 0 6px #000;
+  pointer-events: none;
+}
+
+footer a {
+  pointer-events: auto;
+}
+
+footer a:hover {
+  color: var(--signal);
+}
+
+/* ---------- Sight story ---------- */
+
+#sight-panel {
+  left: var(--edge);
+  bottom: var(--above-footer);
+  width: 420px;
+  max-height: calc(100% - 110px);
+  overflow: auto;
+  padding: 20px;
+}
+
+#sight-question {
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  color: var(--soft);
+}
+
+#sight-panel h2 {
+  letter-spacing: -0.045em;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+  margin-bottom: 12px;
+  text-wrap: balance;
+}
+
+#sight-time {
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+#sight-text {
+  font-size: 15px;
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+
+#sight-how {
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+
+#sight-how summary {
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+#sight-how a {
+  overflow-wrap: anywhere;
+}
+
+#sight-how p {
+  margin-top: 8px;
+}
+
+#next-sights {
+  margin: 8px 0 16px;
+  border-top: 1px solid var(--line);
+}
+
+#next-sights button {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 6px 0;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#next-sights img {
+  flex: none;
+  width: 66px;
+  height: 44px;
+  object-fit: cover;
+}
+
+#next-sights span {
+  text-transform: none;
+  font-size: 12px;
+}
+
+#next-sights b {
+  text-transform: uppercase;
+  font-size: 13px;
+  display: block;
+}
+
+/* ---------- Wandering ---------- */
+
+#wander-panel {
+  text-transform: uppercase;
+  left: 50%;
+  bottom: var(--above-footer);
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+/* ---------- Lab: two equal columns ---------- */
+
+/* Left: where you are looking. Right: how it looks, and what you picked. The sky stays clear between them. */
+.screens {
+  --column: 300px;
+  --column-top: 58px;
+  --column-bottom: var(--above-footer);
+}
+
+#hunt-panel {
+  left: var(--edge);
+  top: var(--column-top);
+  width: var(--column);
+  max-height: calc(100% - var(--column-top) - var(--column-bottom));
+  overflow: auto;
+}
+
+/* Only as tall as its panels, so the sky below can still be dragged. */
+#side-column {
+  position: fixed;
+  z-index: 1;
+  right: var(--edge);
+  top: var(--column-top);
+  width: var(--column);
+  max-height: calc(100% - var(--column-top) - var(--column-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#side-column > .panel {
+  position: relative;
+}
+
+/* Close together inside a group, far apart between groups. */
+.lab-column section + section {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.lab-column h2 {
+  margin-bottom: 8px;
+}
+
+.button-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.button-pair button {
+  padding-inline: 0;
+}
+
+.wide-button {
+  width: 100%;
+}
+
+/* ---------- Lab: place and hunts ---------- */
+
+/* Browsers inset this text by 4px. Pull it back level with the heading, but keep the line where it was. */
+#place-picker select {
+  font: inherit;
+  display: block;
+  width: calc(100% + 4px);
+  margin: 0 0 12px -4px;
+  padding: 0 0 8px;
+  color: var(--ink);
+  background: linear-gradient(var(--ink), var(--ink)) right bottom / calc(100% - 4px) 1px no-repeat;
+  border: 0;
+  border-radius: 0;
+}
+
+#hunt-list {
+  margin-bottom: 12px;
+  border-top: 1px solid var(--line);
+}
+
+#hunt-list button {
+  display: block;
+  width: 100%;
+  padding: 7px 0;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#hunt-list button:hover {
+  padding-inline: 8px;
+}
+
+#hunt-list button[aria-current] {
+  font-weight: 700;
+}
+
+#hunt-result p {
+  margin-top: 10px;
+}
+
+.checkbox {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.checkbox input {
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+/* ---------- Lab: object card ---------- */
+
+#object-card {
+  min-height: 0;
+  overflow: auto;
+}
+
+#object-card h2 {
+  font-size: 16px;
+  line-height: 1.2;
+  padding-right: 80px;
+}
+
+#object-card .close-button {
+  font-size: 12px;
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  padding: 4px 9px;
+}
+
+#object-card p {
+  margin-bottom: 10px;
+}
+
+#object-card dl {
+  margin: 8px 0 14px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+}
+
+#object-card :is(dt, dd) {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#object-card dd {
+  text-align: right;
+}
+
+#object-card svg {
+  display: block;
+  width: 100%;
+  margin: 4px 0 6px;
+}
+
+/* ---------- Lab: filter mixer and pixel values ---------- */
+
+#filter-mixer {
+  flex: none;
+}
+
+#filter-mixer .note {
+  margin: 8px 0 12px;
+}
+#filter-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.filter {
+  line-height: 1.25;
+  display: grid;
+  grid-template-columns: 82px 1fr 74px;
+  gap: 10px;
+  align-items: center;
+}
+
+.fader {
+  position: relative;
+  height: 26px;
+  background: #ececec;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.fader i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--filter-colour);
+}
+
+.filter :is(b, span) {
+  display: block;
+}
+
+.filter span {
+  font-size: 11px;
+  color: var(--soft);
+}
+
+.filter button {
+  font-size: 11px;
+  height: 26px;
+  padding: 0;
+}
+
+#tone-controls {
+  display: grid;
+  gap: 12px;
+}
+
+#tone-controls input[type='range'] {
+  display: block;
+  width: 100%;
+  margin: 6px 0 0;
+}
+
+#pixel-readout {
+  font-size: 12px;
+  position: fixed;
+  left: calc(var(--edge) * 2 + var(--column));
+  bottom: var(--above-footer);
+  color: #fff;
+  white-space: pre-line;
+  text-shadow: 0 0 5px #000;
+  pointer-events: none;
+}
+
+.screens:not(:has(#hunt-panel)) #pixel-readout {
+  left: var(--edge);
+}
+
+/* In shorter windows, the details of what you picked take the place of the light and noise sliders. */
+@media (max-height: 960px) {
+  .object-selected #tone-controls {
+    display: none;
+  }
+}
+
+@media (max-height: 720px) {
+  .lab-column section + section {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+
+  #hunt-list button {
+    padding-block: 4px;
+  }
+}
+
+/* ---------- Scan ---------- */
+
+.bottom-dock {
+  left: 50%;
+  bottom: var(--above-footer);
+  transform: translateX(-50%);
+  width: min(680px, calc(100% - var(--edge) * 2));
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 16px;
+  align-items: center;
+}
+
+.bottom-dock :is(p, .button-row) {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Detector ---------- */
+
+/* One block, centred under the site's name: the square picture, and beside it everything that changes it. */
+#detector-layout {
+  --side: 340px;
+  --space-left: var(--edge);
+  --space-top: 64px;
+  --space-bottom: var(--above-footer);
+  --picture: min(
+    100vh - var(--space-top) - var(--space-bottom),
+    100vw - var(--space-left) - var(--side) - var(--edge) * 2
+  );
+  position: fixed;
+  inset: var(--space-top) var(--edge) var(--space-bottom) var(--space-left);
+  display: grid;
+  grid-template: var(--picture) / var(--picture) var(--side);
+  gap: var(--edge);
+  place-content: center;
+}
+
+#detector-canvas {
+  width: var(--picture);
+  height: var(--picture);
+}
+
+#detector-panel {
+  line-height: 1.35;
+  position: static;
+  padding: 20px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Close together inside a group, far apart between groups. */
+#detector-panel section + section {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+#detector-panel section:last-child:not(:first-child) {
+  margin-top: auto;
+}
+
+#detector-panel canvas {
+  display: block;
+  width: 100%;
+}
+
+#detector-panel p {
+  margin-top: 10px;
+}
+
+#detector-panel p + button {
+  width: 100%;
+  margin-top: 14px;
+}
+
+/* Keeps the sections below still when the sentence changes length. */
+.player + p {
+  min-height: 2.9em;
+}
+
+.player {
+  display: grid;
+  grid-template-columns: 76px 1fr; /* fixed, so "Play" and "Pause" do not move the slider */
+  gap: 14px;
+  align-items: center;
+}
+
+.player button {
+  padding-inline: 0;
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.choice button {
+  padding-inline: 0;
+}
+
+.choice button + button {
+  border-left: 0;
+}
+
+@media (max-height: 800px) {
+  #detector-panel {
+    line-height: 1.35;
+    padding: 14px 20px;
+    gap: 12px;
+  }
+
+  #detector-panel section + section {
+    padding-top: 12px;
+  }
+
+  #detector-panel h2 {
+    margin-bottom: 6px;
+  }
+
+  #detector-panel canvas {
+    width: 62%;
+  }
+
+  #detector-panel p {
+    margin-top: 8px;
+  }
+
+  #detector-panel p + button {
+    margin-top: 10px;
+  }
+}
+
+/* Beside a story, the block uses the space the story leaves and shares its bottom edge. */
+[data-view='sight'] #detector-layout {
+  --side: 280px;
+  --space-left: calc(var(--edge) * 2 + 420px);
+  align-content: end;
+}
+
+[data-view='sight'] #detector-panel {
+  align-self: start;
+}
+
+/* ---------- False colour dialog ---------- */
+
+#false-colour-dialog {
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: min(620px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 24px;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+#false-colour-dialog::backdrop {
+  background: #000a;
+}
+
+#false-colour-dialog h2 {
+  letter-spacing: -0.045em;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+#false-colour-dialog h3 {
+  margin-top: 24px;
+}
+
+#false-colour-dialog p {
+  margin: 12px 0;
+}
+
+#false-colour-dialog ul {
+  text-transform: uppercase;
+  font-size: 13px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+#false-colour-dialog li {
+  padding: 6px 0 6px 28px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(var(--swatch), var(--swatch)) 0 50% / 14px 14px no-repeat;
+}
+
+#false-colour-dialog summary {
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+#false-colour-dialog form {
+  margin-top: 20px;
+}
+
+/* ---------- Narrower windows: fewer panels at once ---------- */
+
+@media (max-width: 1280px) {
+  [data-view='sight'] #detector-layout {
+    --picture: min(100vw - var(--space-left) - var(--edge), 100vh - var(--space-top) - var(--space-bottom) - 300px);
+    grid-template: var(--picture) auto / var(--picture);
+  }
+}
+
+@media (max-width: 1100px) {
+  .screens {
+    --column: 270px;
+  }
+
+  #pixel-readout {
+    font-size: 12px;
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  header {
+    grid-template-columns: 1fr auto;
+  }
+
+  h1 {
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+    font-size: 21px;
+    font-weight: 700;
+    display: none;
+  }
+
+  header nav,
+  #header-actions {
+    gap: 14px;
+  }
+
+  #sight-panel,
+  #side-column,
+  #wander-panel {
+    left: 12px;
+    right: 12px;
+    bottom: 40px;
+    top: auto;
+    width: auto;
+    transform: none;
+    max-height: 50%;
+  }
+
+  #hunt-panel {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    padding: 10px;
+  }
+
+  #side-column > .panel {
+    flex: initial;
+    overflow: auto;
+  }
+
+  #hunt-panel h2,
+  #hunt-result p,
+  .checkbox {
+    display: none;
+  }
+
+  #hunt-list {
+    display: flex;
+    gap: 14px;
+    margin: 0;
+    overflow-x: auto;
+    border: 0;
+  }
+
+  #hunt-list button {
+    width: auto;
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .object-selected #filter-mixer,
+  .object-selected[data-view='sight'] #sight-panel,
+  .stage-detector[data-view='sight'] #detector-panel {
+    display: none;
+  }
+
+  #detector-layout,
+  [data-view='sight'] #detector-layout {
+    --space-left: 12px;
+    --picture: min(100vw - 24px, 50vh - 110px);
+    right: 12px;
+    grid-template: var(--picture) auto / 1fr;
+    justify-items: center;
+    align-content: start;
+    overflow: auto;
+  }
+}

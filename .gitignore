@@ -1,0 +1,22 @@
+# Only what the live site needs goes to GitHub. Everything is ignored unless it is listed here,
+# so a new file stays private until someone adds it on purpose.
+/*
+
+!/.gitignore
+!/README.md
+!/LICENSE
+!/SECURITY.md
+!/package.json
+!/package-lock.json
+!/next.config.js
+!/jsconfig.json
+!/build-steps/
+!/public/
+!/src/
+
+.DS_Store
+.env*
+*.log
+*.md
+!/README.md
+!/SECURITY.md

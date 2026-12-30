@@ -1,0 +1,57 @@
+import { useState } from 'react';
+import { detectorSources, SCAN_SOURCES, skySources } from '@/archive';
+import { SIGHTS } from '@/content/sights';
+import { DEEP_FIELD } from '@/explorer/places';
+import { useExplorer, useExplorerState } from './ExplorerContext';
+import SightImage from './SightImage';
+import SourceLinks from './SourceLinks';
+
+export default function SightPanel() {
+  const sightId = useExplorerState(state => state.sightId);
+  return <SightStory key={sightId} sightId={sightId} />; // a new key closes "How do we know?" for the next sight
+}
+
+function sourcesFor({ stage, place }, { deepField, otherPlaces }) {
+  if (stage === 'scan') return SCAN_SOURCES;
+  if (stage === 'detector') return detectorSources(deepField);
+  return skySources(place === DEEP_FIELD ? deepField : otherPlaces[place]);
+}
+
+function SightStory({ sightId }) {
+  const explorer = useExplorer();
+  const question = useExplorerState(state => state.question);
+  const [waysOnward] = useState(() => explorer.findWaysOnward(sightId, question));
+  const sight = SIGHTS[sightId];
+
+  return (
+    <section id="sight-panel" className="panel" aria-label="This sight">
+      {question && <p id="sight-question">{question.text}</p>}
+      <h2>{sight.title}</h2>
+      {sight.time && <p id="sight-time">{sight.time}</p>}
+      <p id="sight-text">{sight.text}</p>
+      <details id="sight-how">
+        <summary>How do we know?</summary>
+        <p>{sight.howWeKnow}</p>
+        <p>
+          Archive files: <SourceLinks sources={sourcesFor(sight, explorer)} />
+        </p>
+      </details>
+      <h3>Where next?</h3>
+      <div id="next-sights">
+        {waysOnward.map(way => (
+          <button key={way.sightId} onClick={() => explorer.openSight(way.sightId, way.question)}>
+            <SightImage sightId={way.sightId} />
+            <span>
+              <b>{SIGHTS[way.sightId].name}</b>
+              {way.question.text}
+            </span>
+          </button>
+        ))}
+      </div>
+      <div className="button-row">
+        <button onClick={explorer.showQuestions}>All questions</button>
+        <button onClick={explorer.openSightInLab}>Open in the lab</button>
+      </div>
+    </section>
+  );
+}
