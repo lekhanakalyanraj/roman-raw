@@ -4,11 +4,6 @@
 
 ### [Open the live site](https://roman-raw.lekhanaclicks.workers.dev)
 
-[![A group of galaxies bending the light of one far behind it into an arc](public/data/sights/large/lens.webp)](https://roman-raw.lekhanaclicks.workers.dev/#lens)
-
-**Figure 1. Gravity bending light.** A group of galaxies bends the light of one far behind it into an arc. False colour, from infrared filters [F106](https://mast.stsci.edu/search/ui/#/roman_wfi/results?dataset_id=r01400_p_v01073001002017_035m03x31y41_f106&useStore=false), [F129](https://mast.stsci.edu/search/ui/#/roman_wfi/results?dataset_id=r01400_p_v01073001001016_035m03x31y41_f129&useStore=false), [F146](https://mast.stsci.edu/search/ui/#/roman_wfi/results?dataset_id=r01400_p_v01061001002018_035m03x31y41_f146&useStore=false) and [F213](https://mast.stsci.edu/search/ui/#/roman_wfi/results?dataset_id=r01400_p_v01076001001016_035m03x31y41_f213&useStore=false), 23 to 27 December 2026.<br>
-<sub>Courtesy of [NASA](https://www.nasa.gov/), [STScI](https://www.stsci.edu/) and [MAST](https://archive.stsci.edu/missions-and-data/roman). Image processing: Lekhana, Roman Raw.</sub>
-
 New space telescope data is public, but it arrives as large science files that most people will never open. Roman Raw turns it into a sky anyone can wander through. The browser receives brightness measurements, not pictures, and draws them live on the graphics card.
 
 - **Start**: a full-screen sky, five questions and thirteen stories, with sources
@@ -18,10 +13,9 @@ New space telescope data is public, but it arrives as large science files that m
 
 It is made for computer screens. Phones show a message instead.
 
-[![Bright young stars in blue clouds of gas at the heart of the Orion Nebula](public/data/sights/large/orion.webp)](https://roman-raw.lekhanaclicks.workers.dev/#orion)
-
-**Figure 2. The heart of the Orion Nebula.** Stars are being born in this cloud of gas and dust, about [1,350 light years](https://arxiv.org/abs/0709.0485) away. False colour, from infrared filters [F106](https://mast.stsci.edu/search/ui/#/roman_wfi/results?dataset_id=r01083_p_v03005001003002_083m06x40y57_f106&useStore=false), [F158](https://mast.stsci.edu/search/ui/#/roman_wfi/results?dataset_id=r01083_p_v03005001004007_083m06x40y57_f158&useStore=false) and [F213](https://mast.stsci.edu/search/ui/#/roman_wfi/results?dataset_id=r01083_p_v03005001001002_083m06x40y57_f213&useStore=false), 8 October 2026. An early test picture, taken before the telescope's last focus adjustment.<br>
-<sub>Courtesy of [NASA](https://www.nasa.gov/), [STScI](https://www.stsci.edu/) and [MAST](https://archive.stsci.edu/missions-and-data/roman). Image processing: Lekhana, Roman Raw.</sub>
+| <a href="https://roman-raw.lekhanaclicks.workers.dev/#lens"><img src="public/data/sights/large/lens.webp" width="380" alt="A group of galaxies bending the light of one far behind it into an arc"></a> | <a href="https://roman-raw.lekhanaclicks.workers.dev/#orion"><img src="public/data/sights/large/orion.webp" width="380" alt="Bright young stars in blue clouds of gas at the heart of the Orion Nebula"></a> |
+|---|---|
+| <sub>**Figure 1. Gravity bending light.** A group of galaxies bends the light of one far behind it into an arc. False colour, from infrared filters [F106](https://mast.stsci.edu/search/ui/#/roman_wfi/results?dataset_id=r01400_p_v01073001002017_035m03x31y41_f106&useStore=false), [F129](https://mast.stsci.edu/search/ui/#/roman_wfi/results?dataset_id=r01400_p_v01073001001016_035m03x31y41_f129&useStore=false), [F146](https://mast.stsci.edu/search/ui/#/roman_wfi/results?dataset_id=r01400_p_v01061001002018_035m03x31y41_f146&useStore=false) and [F213](https://mast.stsci.edu/search/ui/#/roman_wfi/results?dataset_id=r01400_p_v01076001001016_035m03x31y41_f213&useStore=false), 23 to 27 December 2026.<br>Courtesy of [NASA](https://www.nasa.gov/), [STScI](https://www.stsci.edu/) and [MAST](https://archive.stsci.edu/missions-and-data/roman). Image processing: Lekhana, Roman Raw.</sub> | <sub>**Figure 2. The heart of the Orion Nebula.** Stars are being born in this cloud of gas and dust, about [1,350 light years](https://arxiv.org/abs/0709.0485) away. False colour, from infrared filters [F106](https://mast.stsci.edu/search/ui/#/roman_wfi/results?dataset_id=r01083_p_v03005001003002_083m06x40y57_f106&useStore=false), [F158](https://mast.stsci.edu/search/ui/#/roman_wfi/results?dataset_id=r01083_p_v03005001004007_083m06x40y57_f158&useStore=false) and [F213](https://mast.stsci.edu/search/ui/#/roman_wfi/results?dataset_id=r01083_p_v03005001001002_083m06x40y57_f213&useStore=false), 8 October 2026. An early test picture, taken before the telescope's last focus adjustment.<br>Courtesy of [NASA](https://www.nasa.gov/), [STScI](https://www.stsci.edu/) and [MAST](https://archive.stsci.edu/missions-and-data/roman). Image processing: Lekhana, Roman Raw.</sub> |
 
 ## Engineering highlights
 
