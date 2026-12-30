@@ -592,7 +592,7 @@ export class SkyViewer {
       gl.uniform1f(this.uniform('quickBlur'), level === sharpest ? 0 : 1);
       const noiseLevel = 2 ** (-level / 2); // averaged pixels are less noisy
       gl.uniform1f(this.uniform('noiseLevel'), noiseLevel);
-      gl.uniform1f(this.uniform('noiseCut'), this.noiseCut * noiseLevel);
+      gl.uniform1f(this.uniform('noiseCut'), this.showRawPixels ? 0 : this.noiseCut * noiseLevel); // raw hides nothing
       gl.uniform1f(this.uniform('detail'), [1, 0.6][level] ?? 0);
       for (const [column, row] of this.tilesInView(level)) {
         if (isStandIn && !this.tiles.has(SkyViewer.tileKey(level, column, row))) continue;

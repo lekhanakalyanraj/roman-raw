@@ -27,7 +27,8 @@ Yes. Every value comes from [MAST](https://archive.stsci.edu/missions-and-data/r
 
 - **The colours are false.** Nearly all of this light is infrared, which eyes cannot see. Each filter is given a colour, blue for the shortest wavelength and red for the longest.
 - **The normal view is smoothed**, and light too faint to tell from noise fades to black. "Show raw archive pixels" in the Lab turns that off.
-- **The background glow of the sky is subtracted.** Overexposed star centres hold no measurement, so they are filled in from their edges.
+- **The sky pictures are not raw camera data.** They start from the archive's calibrated, combined files. Only the Detector shows the camera's own readings.
+- **The background glow of the sky is subtracted.** Overexposed star centres hold no measurement, so they are filled in from their edges. The site's About page lists every change we make.
 
 Some comments in the code mention files in `data/*.py`, `docs/` or `checks/`. Those are working files and are not part of this repository.
 

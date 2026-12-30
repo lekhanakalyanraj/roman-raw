@@ -47,6 +47,7 @@ export default function FilterMixer() {
           <input
             type="range"
             value={hideNoise}
+            disabled={showRawPixels}
             onChange={event => explorer.setTone({ faintLight, hideNoise: Number(event.target.value) })}
           />
         </label>

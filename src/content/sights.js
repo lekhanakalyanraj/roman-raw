@@ -6,6 +6,8 @@
 //   title, text    the story, in plain words
 //   time           optional line about when the light set out
 //   howWeKnow      where the facts come from
+//   sources        pages or papers that state the facts we did not measure ourselves. Every distance, age and
+//                  mass needs one. Leave it out only when everything comes from the archive's data
 //
 // and says what to show, either:
 //   stage          'detector' or 'scan', for the two special views
@@ -29,6 +31,13 @@ export const SIGHTS = {
     atKnownTarget: true,
     startWidth: 700,
     viewWidth: 1900,
+    sources: [
+      { label: 'Distance, Menten and others 2007', href: 'https://arxiv.org/abs/0709.0485' },
+      {
+        label: 'Test pictures and focus dates, STScI',
+        href: 'https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets',
+      },
+    ],
   },
   centre: {
     name: 'Our galaxy’s black hole',
@@ -41,23 +50,52 @@ export const SIGHTS = {
     atKnownTarget: true,
     startWidth: 1900,
     viewWidth: 520,
+    sources: [
+      {
+        label: 'Distance and mass, NASA',
+        href: 'https://www.nasa.gov/universe/nasa-animation-sizes-up-the-universes-biggest-black-holes/',
+      },
+      {
+        label: 'Infrared and the galaxy’s centre, NASA',
+        href: 'https://science.nasa.gov/mission/webb/science-overview/science-explainers/what-is-the-center-of-our-galaxy-like/',
+      },
+      {
+        label: 'Test pictures and focus dates, STScI',
+        href: 'https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets',
+      },
+    ],
   },
   m13: {
     name: 'A city of ancient stars',
     title: 'A city of ancient stars',
-    time: 'Light left here roughly 23,000 years ago',
-    text: 'This is M13, a ball of several hundred thousand stars, more than eleven billion years old. In 1974 people beamed a radio message towards it. It has about 23,000 years still to go.',
+    time: 'Light left here roughly 24,000 years ago',
+    text: 'This is M13, a ball of several hundred thousand stars, about 12 billion years old. In 1974 people beamed a radio message towards it. It has about 24,000 years still to go.',
     howWeKnow:
       'Bright stars show spikes. They are not real: light bends around the supports inside the telescope. These are test pictures. The red layer, from 2 October 2026, was taken before the telescope’s last focus adjustment, and the others in November.',
     place: 'm13',
     atKnownTarget: true,
     startWidth: 420,
     viewWidth: 1950,
+    sources: [
+      {
+        label: 'Distance, Baumgardt and others',
+        href: 'https://people.smp.uq.edu.au/HolgerBaumgardt/globular/fits/ngc6205.html',
+      },
+      { label: 'Age, VandenBerg and others 2013', href: 'https://arxiv.org/abs/1308.2257' },
+      {
+        label: 'Radio message and number of stars, SETI Institute',
+        href: 'https://www.seti.org/research/seti-101/arecibo-message/',
+      },
+      {
+        label: 'Test pictures and focus dates, STScI',
+        href: 'https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets',
+      },
+    ],
   },
   ngc1433: {
     name: 'Somebody else’s galaxy',
     title: 'A whole other galaxy',
-    time: 'Light left here tens of millions of years ago',
+    time: 'Light left here about 46 million years ago',
     text: 'The core of NGC 1433, a galaxy with billions of stars of its own. The bright ring around the middle is where new stars are forming.',
     howWeKnow:
       'From this far away, single stars mostly blur together into a glow. That is why a galaxy looks smooth, although it is made of billions of separate points.',
@@ -65,11 +103,18 @@ export const SIGHTS = {
     atKnownTarget: true,
     startWidth: 1950,
     viewWidth: 1300,
+    sources: [
+      {
+        label: 'Distance, NASA',
+        href: 'https://science.nasa.gov/asset/webb/webb-and-hubbles-views-of-spiral-galaxy-ngc-1433',
+      },
+      { label: 'Star-forming ring, Maoz and others 1996', href: 'https://arxiv.org/abs/astro-ph/9604012' },
+    ],
   },
   fornax: {
     name: 'A galaxy that ate another',
     title: 'This galaxy swallowed others',
-    time: 'Light left here roughly 60 to 75 million years ago',
+    time: 'Light left here roughly 65 million years ago',
     text: 'The heart of Fornax A. The yellow smudges are clouds of dust, most likely left over from galaxies it pulled in and tore apart. The smooth glow is billions of stars, too far away to see one by one.',
     howWeKnow:
       'Astronomers think two spiral galaxies collided here a few billion years ago, partly because of the ages of its star clusters. Dust blocks the shortest wavelengths most. We show those as blue, so with less blue the dust looks yellow. The telescope looked for well over an hour in every filter, so this is far less noisy than our other pictures. NASA made one of the Nancy Grace Roman Space Telescope’s first public images from the same observing programme.',
@@ -77,6 +122,11 @@ export const SIGHTS = {
     atKnownTarget: true,
     startWidth: 2900,
     viewWidth: 1100,
+    sources: [
+      { label: 'Distance, NASA', href: 'https://science.nasa.gov/mission/roman-space-telescope/first-images/' },
+      { label: 'Age of the collision, Goudfrooij and others 2001', href: 'https://arxiv.org/abs/astro-ph/0010275' },
+      { label: 'Dust, NASA', href: 'https://science.nasa.gov/asset/hubble/the-dusty-galaxy-ngc-1316/' },
+    ],
   },
   abell: {
     name: 'A crowd of galaxies',
@@ -84,10 +134,16 @@ export const SIGHTS = {
     time: 'Light left here about 800 million years ago',
     text: 'The big, smooth galaxies most likely belong to one family, the cluster Abell 3128. Gravity keeps a few hundred of them together, and this is one part of it. Most of the small dots are galaxies too, much farther away. When this light set out, there were no trees, no fish and no dinosaurs on Earth.',
     howWeKnow:
-      'The bright points with long spikes are stars in our own galaxy, far in front. The spikes come from the telescope. NASA gives the distance as 800 to 840 million light years. The telescope looked at this spot for about 35 minutes or more in every filter. NASA made one of the Nancy Grace Roman Space Telescope’s first public images from the same observing programme.',
+      'The bright points with long spikes are stars in our own galaxy, far in front. The spikes come from the telescope. NASA gives the distance as about 800 million light years. The telescope looked at this spot for about 35 minutes or more in every filter. NASA made one of the Nancy Grace Roman Space Telescope’s first public images from the same observing programme.',
     place: 'abell',
     startWidth: 900,
     viewWidth: 2050,
+    sources: [
+      {
+        label: 'Distance and size, NASA',
+        href: 'https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-cosmic-confetti-sprinkled-in-distant-galaxy-cluster/',
+      },
+    ],
   },
   sand: {
     name: 'A grain of sand of sky',
@@ -101,14 +157,19 @@ export const SIGHTS = {
   lens: {
     name: 'Light bent by gravity',
     title: 'Gravity is bending this light',
-    time: 'Light left the arc more than 9 billion years ago',
+    time: 'Light left the arc probably more than 9 billion years ago',
     text: 'See the curved arc? It is one distant galaxy, stretched out of shape. The group in front is so heavy that it warps space, and the light follows the curve. When that light set out, the Sun and the Earth did not exist.',
     howWeKnow:
-      'Astronomers measured the distances by splitting the light into colours. The orange group’s light took about 6 billion years to reach us, and the arc’s about 9.6 billion. The Earth is about 4.5 billion years old.',
+      'Astronomers measured the distances by splitting the light into colours. The orange group’s light took about 6 billion years to reach us. The arc is behind it, so its light is older still: two measurements point to about 9.6 billion years, but the team behind the newer one is not certain of it. Either way it is older than the Earth, which is about 4.5 billion years old. We worked out the years from the published redshifts.',
     place: 'patch',
     hunt: 'lens',
     startWidth: 2600,
     viewWidth: 330,
+    sources: [
+      { label: 'Both distances, Jaelani and others 2020', href: 'https://arxiv.org/abs/2002.01611' },
+      { label: 'Newer measurement and its doubt, He and others 2026', href: 'https://arxiv.org/abs/2509.03858' },
+      { label: 'Age of the Earth, NASA', href: 'https://science.nasa.gov/earth/facts/' },
+    ],
   },
   red: {
     name: 'A galaxy you could not see',
@@ -152,6 +213,12 @@ export const SIGHTS = {
     howWeKnow:
       'The Nancy Grace Roman Space Telescope reads its camera again and again during each picture. A star adds light steadily. This pixel stayed flat, jumped once, and went flat again. Software uses the same clue to remove these hits.',
     stage: 'detector',
+    sources: [
+      {
+        label: 'How software finds cosmic rays, STScI',
+        href: 'https://roman-docs.stsci.edu/data-handbook-home/roman-data-pipelines/exposure-level-pipeline',
+      },
+    ],
   },
   day: {
     name: 'One day of work',
@@ -160,6 +227,12 @@ export const SIGHTS = {
     howWeKnow:
       'Each group of 18 squares is one picture, about five minutes long. We placed all 1,728 squares using the positions in the MAST archive. The telescope’s mirror is the same size as the Hubble Space Telescope’s, but each picture covers an area at least 100 times larger.',
     stage: 'scan',
+    sources: [
+      {
+        label: 'Mirror and field of view, NASA',
+        href: 'https://science.nasa.gov/mission/roman-space-telescope/frequently-asked-questions/',
+      },
+    ],
   },
 };
 

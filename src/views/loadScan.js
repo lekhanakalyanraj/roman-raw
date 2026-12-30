@@ -1,6 +1,8 @@
 // One real survey scan: 96 exposures, each made by 18 detectors at once.
 import { loadJson } from '@/browser';
 
+const LOADS_AT_ONCE = 6;
+
 let loading = null;
 
 /**
@@ -21,17 +23,25 @@ async function load() {
   const hasArrived = exposures.map(() => false);
   let readyCount = 0; // how many can be shown, counting from the first without a gap
 
-  const contactSheets = exposures.map((_, i) => {
-    const image = new Image();
-    image.src = `/data/scan/${String(i).padStart(2, '0')}.webp`;
-    const markAsArrived = () => {
-      hasArrived[i] = true;
-      while (hasArrived[readyCount]) readyCount++;
-      for (const notify of subscribers) notify();
-    };
-    image.decode().then(markAsArrived, markAsArrived); // a missing sheet is drawn as plain squares
-    return image;
-  });
+  const contactSheets = exposures.map(() => new Image());
+
+  function markAsArrived(i) {
+    hasArrived[i] = true;
+    while (hasArrived[readyCount]) readyCount++;
+    for (const notify of subscribers) notify();
+  }
+
+  // A few at a time, in order. Asked for all at once, they share the connection and the first one comes late.
+  let next = 0;
+  async function loadOneAfterAnother() {
+    while (next < contactSheets.length) {
+      const i = next++;
+      contactSheets[i].src = `/data/scan/${String(i).padStart(2, '0')}.webp`;
+      await contactSheets[i].decode().catch(() => {}); // a missing sheet is drawn as plain squares
+      markAsArrived(i);
+    }
+  }
+  for (let i = 0; i < LOADS_AT_ONCE; i++) loadOneAfterAnother();
 
   return {
     exposures,

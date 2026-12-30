@@ -37,6 +37,11 @@ function SightStory({ sightId }) {
         <p>
           <LinkedText>{sight.howWeKnow}</LinkedText>
         </p>
+        {sight.sources && (
+          <p>
+            Facts from: <SourceLinks sources={sight.sources} />
+          </p>
+        )}
         <p>
           Archive files: <SourceLinks sources={sourcesFor(sight, explorer)} />
         </p>
