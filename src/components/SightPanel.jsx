@@ -3,6 +3,7 @@ import { detectorSources, SCAN_SOURCES, skySources } from '@/archive';
 import { SIGHTS } from '@/content/sights';
 import { DEEP_FIELD } from '@/explorer/places';
 import { useExplorer, useExplorerState } from './ExplorerContext';
+import LinkedText from './LinkedText';
 import SightImage from './SightImage';
 import SourceLinks from './SourceLinks';
 
@@ -28,10 +29,14 @@ function SightStory({ sightId }) {
       {question && <p id="sight-question">{question.text}</p>}
       <h2>{sight.title}</h2>
       {sight.time && <p id="sight-time">{sight.time}</p>}
-      <p id="sight-text">{sight.text}</p>
+      <p id="sight-text">
+        <LinkedText>{sight.text}</LinkedText>
+      </p>
       <details id="sight-how">
         <summary>How do we know?</summary>
-        <p>{sight.howWeKnow}</p>
+        <p>
+          <LinkedText>{sight.howWeKnow}</LinkedText>
+        </p>
         <p>
           Archive files: <SourceLinks sources={sourcesFor(sight, explorer)} />
         </p>

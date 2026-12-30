@@ -10,6 +10,7 @@
 !/package-lock.json
 !/next.config.js
 !/jsconfig.json
+!/wrangler.jsonc
 !/build-steps/
 !/public/
 !/src/

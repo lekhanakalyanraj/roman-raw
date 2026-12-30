@@ -1,8 +1,8 @@
 # Roman Raw
 
-**Explore the Roman Space Telescope's own data.**
+**Explore the [Nancy Grace Roman Space Telescope](https://science.nasa.gov/mission/roman-space-telescope/)'s own data.**
 
-See the sky with the Nancy Grace Roman Space Telescope's own measurements. Your browser receives brightness values, not pictures, and draws them live.
+See the sky with the telescope's own measurements. Your browser receives brightness values, not pictures, and draws them live.
 
 - **Start**: a full-screen sky, five questions and thirteen stories
 - **Lab**: seven places on the sky, and the filters they were seen through
@@ -23,7 +23,7 @@ npm run preview
 Then open http://localhost:3000.
 
 ## Is it real?
-Yes. Every value comes from NASA's public archive, and each screen links to the exact files behind it.
+Yes. Every value comes from [MAST](https://archive.stsci.edu/missions-and-data/roman), [NASA](https://www.nasa.gov/)'s public archive, and each screen links to the exact files behind it.
 
 - **The colours are false.** Nearly all of this light is infrared, which eyes cannot see. Each filter is given a colour, blue for the shortest wavelength and red for the longest.
 - **The normal view is smoothed**, and light too faint to tell from noise fades to black. "Show raw archive pixels" in the Lab turns that off.
@@ -32,6 +32,6 @@ Yes. Every value comes from NASA's public archive, and each screen links to the 
 Some comments in the code mention files in `data/*.py`, `docs/` or `checks/`. Those are working files and are not part of this repository.
 
 ## Credit
-Data: NASA, STScI, MAST. Roman data are in the public domain ([MAST data use policy](https://archive.stsci.edu/publishing/data-use)). Not affiliated with NASA.
+Data: [NASA](https://www.nasa.gov/), [STScI](https://www.stsci.edu/), [MAST](https://archive.stsci.edu/). The telescope's data are in the public domain ([MAST data use policy](https://archive.stsci.edu/publishing/data-use)). Not affiliated with [NASA](https://www.nasa.gov/).
 
 Code: MIT. Typeface: Spline Sans Mono, SIL Open Font License.

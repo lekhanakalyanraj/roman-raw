@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { exposurePage } from '@/archive';
-import { prefersReducedMotion } from '@/browser';
+import { NARROW_WINDOW, prefersReducedMotion } from '@/browser';
 import { loadScan } from '@/views/loadScan';
 import { createScanPainter } from '@/views/scanPainter';
 import { useExplorer } from './ExplorerContext';
@@ -8,6 +8,12 @@ import { useLoaded, usePlayback, useWindowSize } from './hooks';
 import OutsideLink from './OutsideLink';
 
 const FRAME_MS = 130;
+
+/** The story panel covers the left side of the window, except in narrow windows, where it sits at the bottom. */
+function findSpaceBesideStory() {
+  const story = document.querySelector('#sight-panel');
+  return story && innerWidth >= NARROW_WINDOW ? story.getBoundingClientRect().right : 0;
+}
 
 function formatTime(archiveTime) {
   const time = new Date(`${archiveTime.replace(/(\.\d{3})\d*/, '$1')}Z`);
@@ -52,7 +58,7 @@ function ScanReplay({ scan, showControls }) {
   });
 
   useEffect(() => {
-    painter.current ??= createScanPainter(canvas.current, scan, explorer.deepField.center);
+    painter.current ??= createScanPainter(canvas.current, scan, explorer.deepField.center, findSpaceBesideStory);
     painter.current.draw(exposureNumber);
   }, [scan, explorer, exposureNumber, windowSize]);
 
@@ -70,7 +76,7 @@ function ScanReplay({ scan, showControls }) {
         id="scan-canvas"
         className="full-window"
         ref={canvas}
-        aria-label="Replay of Roman's scan"
+        aria-label="Replay of the Nancy Grace Roman Space Telescope's scan"
         onPointerMove={event => (event.currentTarget.style.cursor = isOverDeepField(event) ? 'pointer' : 'default')}
         onClick={event => isOverDeepField(event) && explorer.openView('lab')}
       />
@@ -92,7 +98,7 @@ function ScanReplay({ scan, showControls }) {
             Exposure {exposureNumber} of {total}, {formatTime(scan.exposures[exposureNumber - 1].startTime)}. Eighteen
             detectors open together for nearly five minutes.{' '}
             <OutsideLink href={exposurePage(scan.exposures[exposureNumber - 1].pictureName)}>
-              See this exposure in the archive
+              See this exposure in the MAST archive
             </OutsideLink>
           </p>
         </section>

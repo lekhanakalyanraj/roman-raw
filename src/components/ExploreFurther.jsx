@@ -2,6 +2,7 @@ import { OUTSIDE_LINKS } from '@/content/outsideLinks';
 import { detectorSources, SCAN_SOURCES, skySources } from '@/archive';
 import { DEEP_FIELD, PLACES } from '@/explorer/places';
 import { useExplorer } from './ExplorerContext';
+import LinkedText from './LinkedText';
 import OutsideLink from './OutsideLink';
 import SourceLinks from './SourceLinks';
 
@@ -18,10 +19,12 @@ export default function ExploreFurther() {
   ];
 
   return (
-    <div id="explore-further" className="three-columns">
+    <div id="explore-further" className="grid text-row">
       {OUTSIDE_LINKS.map(({ title, links }) => (
         <div key={title}>
-          <h2>{title}</h2>
+          <h2>
+            <LinkedText>{title}</LinkedText>
+          </h2>
           <ul>
             {links.map(({ label, href }) => (
               <li key={href}>

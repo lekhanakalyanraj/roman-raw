@@ -1,7 +1,7 @@
 // Small helpers that need a browser. Call them from effects and event handlers, not while rendering.
 
-/** Below this width, in screen pixels, panels stack instead of sitting side by side. */
-export const NARROW_WINDOW = 760;
+/** Below this width, in screen pixels, panels stack instead of sitting side by side. The same as the first breakpoint in base.css. */
+export const NARROW_WINDOW = 768;
 
 export const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 

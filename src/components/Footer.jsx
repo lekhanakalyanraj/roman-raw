@@ -2,10 +2,11 @@ import { useEffect, useRef } from 'react';
 import { detectorSources, SCAN_SOURCES, skySources } from '@/archive';
 import { PLACES } from '@/explorer/places';
 import { useExplorer, useExplorerState } from './ExplorerContext';
+import LinkedText from './LinkedText';
 import SourceLinks from './SourceLinks';
 
 export const GENERAL_CREDIT =
-  'Drawn live from public Roman data. NASA, STScI, MAST. False colour. Not affiliated with NASA.';
+  'Drawn live from the Nancy Grace Roman Space Telescope’s public data. NASA, STScI, MAST. False colour. Not affiliated with NASA.';
 
 /** The bottom of every screen: what is showing, and links to the archive files behind it. */
 export default function Footer() {
@@ -38,25 +39,26 @@ function Credit() {
     return (
       <>
         {PLACES[placeId].name}. Archive files:{' '}
-        <SourceLinks sources={skySources(sky.field, sky.slots.filter(Boolean))} />. Data: NASA, STScI, MAST. False
-        colour.
+        <SourceLinks sources={skySources(sky.field, sky.slots.filter(Boolean))} />.{' '}
+        <LinkedText>Data: NASA, STScI, MAST. False colour.</LinkedText>
       </>
     );
   }
   if (view === 'scan') {
     return (
       <>
-        Archive files: <SourceLinks sources={SCAN_SOURCES} />. Data: NASA, STScI, MAST. Not affiliated with NASA.
+        Archive files: <SourceLinks sources={SCAN_SOURCES} />.{' '}
+        <LinkedText>Data: NASA, STScI, MAST. Not affiliated with NASA.</LinkedText>
       </>
     );
   }
   if (view === 'detector') {
     return (
       <>
-        Archive file, uncalibrated: <SourceLinks sources={detectorSources(deepField)} />. Data: NASA, STScI, MAST. Not
-        affiliated with NASA.
+        Archive file, uncalibrated: <SourceLinks sources={detectorSources(deepField)} />.{' '}
+        <LinkedText>Data: NASA, STScI, MAST. Not affiliated with NASA.</LinkedText>
       </>
     );
   }
-  return GENERAL_CREDIT;
+  return <LinkedText>{GENERAL_CREDIT}</LinkedText>;
 }

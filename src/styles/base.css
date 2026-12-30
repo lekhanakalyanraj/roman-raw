@@ -1,5 +1,16 @@
 /* The look: one typewriter-like typeface, black on white, square corners, thin lines.
-   The sky is the only colour. Headings and controls are in capitals. Reading text is not, so it stays easy to read. */
+   The sky is the only colour. Headings and controls are in capitals. Reading text is not, so it stays easy to read.
+
+   Breakpoints, by window width. Use only these, always written as (width < N) or (width >= N):
+
+   under 768px    Narrow    one column
+   768 to 1099    Medium    two columns
+   1100 to 1279   Laptop    three columns
+   1280 to 1599   Desktop   three columns, and stories sit beside the detector
+   1600 and up    Large     four columns. Past 1920px the start page stops growing and stays centred
+
+   Phones and tablets get DesktopOnly.jsx instead, whatever their width.
+   Tool screens also drop details in short windows, under 960px, 800px and 720px high. */
 
 :root {
   --paper: #fff;

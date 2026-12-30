@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useSyncExternalStore } from 'react';
+import LinkedText from './LinkedText';
 
 function isPhoneOrTablet() {
   const touchOnly = matchMedia('(hover: none) and (pointer: coarse)').matches;
@@ -37,7 +38,12 @@ function DesktopOnlyMessage() {
   return (
     <section id="desktop-only-message">
       <h2>Roman Raw needs a bigger screen</h2>
-      <p>These pictures from the Roman Space Telescope are huge, and they are made for exploring on a computer.</p>
+      <p>
+        <LinkedText>
+          These pictures from the Nancy Grace Roman Space Telescope are huge, and they are made for exploring on a
+          computer.
+        </LinkedText>
+      </p>
       <p>Please open this page on a desktop or laptop.</p>
       <button onClick={copyLink}>{buttonText}</button>
     </section>

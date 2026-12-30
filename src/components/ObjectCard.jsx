@@ -2,6 +2,7 @@ import { magnitude } from '@/explorer/catalogue';
 import { DEEP_FIELD_FILTERS, FILTERS } from '@/filters';
 import BrightnessChart from './BrightnessChart';
 import { useExplorer, useExplorerState } from './ExplorerContext';
+import LinkedText from './LinkedText';
 import OutsideLink from './OutsideLink';
 
 /** Describes the object you tapped. */
@@ -21,7 +22,11 @@ export default function ObjectCard() {
         Close
       </button>
       <h2>{describeKind(object)}</h2>
-      {cautions && <p>{cautions}</p>}
+      {cautions && (
+        <p>
+          <LinkedText>{cautions}</LinkedText>
+        </p>
+      )}
       {measured.length > 0 && (
         <>
           <BrightnessChart magnitudes={magnitudes} />
@@ -61,7 +66,7 @@ function describeMissingFilter(object, filter) {
   const { name } = FILTERS[filter];
   if (!object.coveredFilters.includes(filter)) return `${name} did not fully cover this spot.`;
   if (object.ownDetection?.[filter] >= 3) {
-    return `The archive lists nothing in ${name}, but there is light here. It is probably blended with a neighbour or too faint to list.`;
+    return `The MAST archive lists nothing in ${name}, but there is light here. It is probably blended with a neighbour or too faint to list.`;
   }
   return `No clear light in ${name}.`;
 }
@@ -73,7 +78,7 @@ function describeCautions(object) {
     const missing = DEEP_FIELD_FILTERS.filter(filter => magnitude(object, filter) === null);
     notes.push(...missing.map(filter => describeMissingFilter(object, filter)));
   }
-  if (object.warningFlags) notes.push('The archive flagged this measurement, so treat it with care.');
+  if (object.warningFlags) notes.push('The MAST archive flagged this measurement, so treat it with care.');
   return notes.join(' ');
 }
 

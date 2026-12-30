@@ -72,7 +72,7 @@ export const SIGHTS = {
     time: 'Light left here roughly 60 to 75 million years ago',
     text: 'The heart of Fornax A. The yellow smudges are clouds of dust, most likely left over from galaxies it pulled in and tore apart. The smooth glow is billions of stars, too far away to see one by one.',
     howWeKnow:
-      'Astronomers think two spiral galaxies collided here a few billion years ago, partly because of the ages of its star clusters. Dust blocks the shortest wavelengths most. We show those as blue, so with less blue the dust looks yellow. Roman looked for well over an hour in every filter, so this is far less noisy than our other pictures. NASA made one of Roman’s first public images from the same observing programme.',
+      'Astronomers think two spiral galaxies collided here a few billion years ago, partly because of the ages of its star clusters. Dust blocks the shortest wavelengths most. We show those as blue, so with less blue the dust looks yellow. The telescope looked for well over an hour in every filter, so this is far less noisy than our other pictures. NASA made one of the Nancy Grace Roman Space Telescope’s first public images from the same observing programme.',
     place: 'fornax',
     atKnownTarget: true,
     startWidth: 2900,
@@ -84,7 +84,7 @@ export const SIGHTS = {
     time: 'Light left here about 800 million years ago',
     text: 'The big, smooth galaxies most likely belong to one family, the cluster Abell 3128. Gravity keeps a few hundred of them together, and this is one part of it. Most of the small dots are galaxies too, much farther away. When this light set out, there were no trees, no fish and no dinosaurs on Earth.',
     howWeKnow:
-      'The bright points with long spikes are stars in our own galaxy, far in front. The spikes come from the telescope. NASA gives the distance as 800 to 840 million light years. Roman looked at this spot for about 35 minutes or more in every filter. NASA made one of Roman’s first public images from the same observing programme.',
+      'The bright points with long spikes are stars in our own galaxy, far in front. The spikes come from the telescope. NASA gives the distance as 800 to 840 million light years. The telescope looked at this spot for about 35 minutes or more in every filter. NASA made one of the Nancy Grace Roman Space Telescope’s first public images from the same observing programme.',
     place: 'abell',
     startWidth: 900,
     viewWidth: 2050,
@@ -92,9 +92,9 @@ export const SIGHTS = {
   sand: {
     name: 'A grain of sand of sky',
     title: 'Hold a grain of sand at arm’s length',
-    text: 'It would cover about this much of the sky. A patch that looks empty to you holds more than 5,000 objects that Roman could detect. Most of the smudges are entire galaxies.',
+    text: 'It would cover about this much of the sky. A patch that looks empty to you holds more than 5,000 objects that the Nancy Grace Roman Space Telescope could detect. Most of the smudges are entire galaxies.',
     howWeKnow:
-      'The archive’s software listed 5,621 objects in this one tile, and marks 4,074 of them as wider than a single point of light. The tile is 4.6 arcminutes across, close to a one millimetre grain held 70 centimetres away.',
+      'The MAST archive’s software listed 5,621 objects in this one tile, and marks 4,074 of them as wider than a single point of light. The tile is 4.6 arcminutes across, close to a one millimetre grain held 70 centimetres away.',
     place: 'patch',
     viewWidth: 5200,
   },
@@ -113,9 +113,9 @@ export const SIGHTS = {
   red: {
     name: 'A galaxy you could not see',
     title: 'A galaxy hiding from your eyes',
-    text: 'This one is dozens of times brighter in Roman’s longest infrared filter than in its shortest. In light we can see, it could be close to invisible.',
+    text: 'This one is dozens of times brighter in the Nancy Grace Roman Space Telescope’s longest infrared filter than in its shortest. In light we can see, it could be close to invisible.',
     howWeKnow:
-      'We sorted every object by the archive’s brightness in each filter, then measured this one again ourselves from the picture and got about 35 times. Its light in the shortest filter is very faint, so that number is rough. Dust, old stars or great distance can each make a galaxy this red. We do not know which it is here.',
+      'We sorted every object by the MAST archive’s brightness in each filter, then measured this one again ourselves from the picture and got about 35 times. Its light in the shortest filter is very faint, so that number is rough. Dust, old stars or great distance can each make a galaxy this red. We do not know which it is here.',
     place: 'patch',
     hunt: 'reddest',
     startWidth: 900,
@@ -125,9 +125,9 @@ export const SIGHTS = {
   dark: {
     name: 'The one that vanishes',
     title: 'Now you see it, now you don’t',
-    text: 'This object shows up in three of Roman’s filters and is missing from the fourth. Some things that do this are extremely far away. Others are just faint or dusty. Nobody has told us which this is.',
+    text: 'This object shows up in three of the Nancy Grace Roman Space Telescope’s filters and is missing from the fourth. Some things that do this are extremely far away. Others are just faint or dusty. Nobody has told us which this is.',
     howWeKnow:
-      'The archive lists no brightness for it at 1.06 microns, and our own check of the pixels found no clear light there. Open the lab and press “Only this” under F106 to watch it disappear.',
+      'The MAST archive lists no brightness for it at 1.06 microns, and our own check of the pixels found no clear light there. Open the lab and press “Only this” under F106 to watch it disappear.',
     place: 'patch',
     hunt: 'missingInBluest',
     startWidth: 900,
@@ -137,7 +137,7 @@ export const SIGHTS = {
   giant: {
     name: 'The biggest galaxy here',
     title: 'The biggest thing in this patch',
-    text: 'Out of thousands of objects in this patch, the archive measured this one as the largest. Look around its edges: many of the tiny smudges are galaxies too, most of them probably much farther away.',
+    text: 'Out of thousands of objects in this patch, the MAST archive measured this one as the largest. Look around its edges: many of the tiny smudges are galaxies too, most of them probably much farther away.',
     howWeKnow:
       'We ranked every extended object by its measured size on the sky. Something can look big because it is close, because it is truly large, or both.',
     place: 'patch',
@@ -148,17 +148,17 @@ export const SIGHTS = {
   hit: {
     name: 'Something hit the camera',
     title: 'Something just hit the camera',
-    text: 'This is the raw feed, before anyone cleans it. The circled dot is not a star. It is almost certainly a cosmic ray: a tiny particle, moving at nearly the speed of light, that struck Roman’s detector.',
+    text: 'This is the raw feed, before anyone cleans it. The circled dot is not a star. It is almost certainly a cosmic ray: a tiny particle, moving at nearly the speed of light, that struck the Nancy Grace Roman Space Telescope’s detector.',
     howWeKnow:
-      'Roman reads its camera again and again during each picture. A star adds light steadily. This pixel stayed flat, jumped once, and went flat again. Software uses the same clue to remove these hits.',
+      'The Nancy Grace Roman Space Telescope reads its camera again and again during each picture. A star adds light steadily. This pixel stayed flat, jumped once, and went flat again. Software uses the same clue to remove these hits.',
     stage: 'detector',
   },
   day: {
     name: 'One day of work',
     title: 'All this took one day',
-    text: 'On Christmas Day 2026, Roman photographed all of this in about nine hours. The little white square is the grain of sand. The circle at the top right is the size of the full Moon.',
+    text: 'On Christmas Day 2026, the Nancy Grace Roman Space Telescope photographed all of this in about nine hours. The little white square is the grain of sand. The circle at the top right is the size of the full Moon.',
     howWeKnow:
-      'Each group of 18 squares is one picture, about five minutes long. We placed all 1,728 squares using the positions in the archive. Roman’s mirror is the same size as Hubble’s, but each picture covers an area at least 100 times larger.',
+      'Each group of 18 squares is one picture, about five minutes long. We placed all 1,728 squares using the positions in the MAST archive. The telescope’s mirror is the same size as the Hubble Space Telescope’s, but each picture covers an area at least 100 times larger.',
     stage: 'scan',
   },
 };

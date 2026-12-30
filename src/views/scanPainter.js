@@ -16,9 +16,10 @@ const HIGHLIGHT = '#ff5a1f';
 
 /**
  * @param scan what loadScan() returns
+ * @param findSpaceOnLeft returns the width in pixels that a story panel covers, or 0
  * @param deepFieldCentre [ra, dec] of the patch to mark
  */
-export function createScanPainter(canvas, { exposures, contactSheets }, deepFieldCentre) {
+export function createScanPainter(canvas, { exposures, contactSheets }, deepFieldCentre, findSpaceOnLeft) {
   let projection; // how sky positions map to the screen
   let deepFieldLabel; // the clickable area around the marked patch
   let paintedLayer; // every frame painted so far, kept so each step only adds one
@@ -38,12 +39,14 @@ export function createScanPainter(canvas, { exposures, contactSheets }, deepFiel
       }
     }
     const availableHeight = clientHeight - TOP_MARGIN - BOTTOM_MARGIN;
+    const spaceOnLeft = findSpaceOnLeft();
+    const availableWidth = clientWidth - spaceOnLeft;
     projection = {
       centreRa: (lowRa + highRa) / 2,
       centreDec: (lowDec + highDec) / 2,
-      centreX: clientWidth / 2,
+      centreX: spaceOnLeft + availableWidth / 2,
       centreY: TOP_MARGIN + availableHeight / 2,
-      pixelsPerDegree: Math.min((clientWidth - 40) / (highRa - lowRa), availableHeight / (highDec - lowDec)),
+      pixelsPerDegree: Math.min((availableWidth - 40) / (highRa - lowRa), availableHeight / (highDec - lowDec)),
     };
     paintedLayer = document.createElement('canvas');
     paintedLayer.width = canvas.width;
@@ -124,7 +127,7 @@ export function createScanPainter(canvas, { exposures, contactSheets }, deepFiel
   function drawFullMoon(context) {
     const { clientWidth } = canvas;
     const radius = (FULL_MOON_DEGREES / 2) * projection.pixelsPerDegree;
-    const top = clientWidth <= NARROW_WINDOW ? 66 : 24;
+    const top = clientWidth < NARROW_WINDOW ? 66 : 24;
     context.beginPath();
     context.arc(clientWidth - radius - 24, top + radius, radius, 0, FULL_CIRCLE);
     context.strokeStyle = context.fillStyle = SOFT;

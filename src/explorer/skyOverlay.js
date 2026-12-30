@@ -83,7 +83,7 @@ export function addSkyOverlay(explorer) {
     }
     if (explorer.ringedObject && !explorer.ringedObject.title) drawRing(explorer.ringedObject, HIGHLIGHT, 2);
     if (placeId === 'centre') drawBlackHoleLabel();
-    if (canvas.clientWidth > NARROW_WINDOW && view !== 'start') drawScaleBar();
+    if (canvas.clientWidth >= NARROW_WINDOW && view !== 'start') drawScaleBar();
     saveCameraInUrl();
   };
 

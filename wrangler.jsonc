@@ -1,0 +1,12 @@
+{
+  // How Cloudflare publishes the site: `npm run build` makes finished files in out/, and it serves them as they are.
+  // Without this file, Cloudflare sees Next.js, assumes the site needs a server, and fails.
+  "name": "roman-raw",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

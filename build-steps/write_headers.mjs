@@ -1,4 +1,4 @@
-// Runs after `next build`. Writes out/_headers, which tells the host (Cloudflare Pages) what to send with every page.
+// Runs after `next build`. Writes out/_headers, which tells the host (Cloudflare) what to send with every page.
 //
 // The main one is the Content-Security-Policy: the browser refuses to run any script that is not ours. Next.js puts a
 // few small scripts inside the page itself, so each is listed by its hash. They change with every build.

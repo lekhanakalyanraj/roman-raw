@@ -1,6 +1,7 @@
 import { useExplorer } from './ExplorerContext';
 import FalseColourSection from './FalseColourSection';
 import { GENERAL_CREDIT } from './Footer';
+import LinkedText from './LinkedText';
 import PageFooter from './PageFooter';
 import QuestionList from './QuestionList';
 import SightGallery from './SightGallery';
@@ -31,8 +32,10 @@ function Hero() {
     <section id="hero">
       <div id="hero-text">
         <p>
-          This is the crowded middle of our galaxy, measured by NASA’s Roman Space Telescope. Its camera records
-          brightness, not colour. Move your pointer to add false colour.
+          <LinkedText>
+            This is the crowded middle of our galaxy, measured by NASA’s Nancy Grace Roman Space Telescope. Its camera
+            records brightness, not colour. Move your pointer to add false colour.
+          </LinkedText>
         </p>
         <div className="button-row">
           <button onClick={explorer.showQuestions}>What are you curious about?</button>
@@ -40,7 +43,9 @@ function Hero() {
           <button onClick={() => explorer.setWandering(true)}>Wander</button>
         </div>
       </div>
-      <p className="credit">Early test picture. {GENERAL_CREDIT}</p>
+      <p className="credit">
+        <LinkedText>{`Early test picture. ${GENERAL_CREDIT}`}</LinkedText>
+      </p>
     </section>
   );
 }

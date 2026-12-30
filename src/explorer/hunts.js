@@ -15,7 +15,7 @@ export function addHunts(explorer) {
   explorer.hunts = {
     surprise: {
       name: 'Surprise me',
-      description: 'A random object the archive software detected.',
+      description: 'A random object the MAST archive’s software detected.',
       search: () => shuffle(wellMeasured.filter(object => object.isExtended && object.significance > 15)).slice(0, 200),
     },
     lens: {
@@ -85,7 +85,7 @@ export function addHunts(explorer) {
   function offsetToUncoveredSky() {
     const huntPanel = measurePanel('hunt-panel');
     const sideColumn = measurePanel('side-column');
-    if (innerWidth <= NARROW_WINDOW) {
+    if (innerWidth < NARROW_WINDOW) {
       const top = huntPanel?.bottom || 60;
       const bottom = sideColumn?.top || innerHeight;
       return [0, (top + bottom) / 2 - innerHeight / 2];

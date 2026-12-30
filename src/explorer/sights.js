@@ -59,7 +59,7 @@ export function addSights(explorer) {
     const width = innerWidth;
     const height = innerHeight;
     const panel = measurePanel('sight-panel');
-    const panelIsBeside = panel && width > NARROW_WINDOW && panel.width < width * 0.62;
+    const panelIsBeside = panel && width >= NARROW_WINDOW && panel.width < width * 0.62;
     const left = panelIsBeside ? panel.right : 0;
     const top = 60;
     let bottom = height;

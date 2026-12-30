@@ -11,7 +11,7 @@
     "dev": "NEXT_TELEMETRY_DISABLED=1 next dev",
     "build": "NEXT_TELEMETRY_DISABLED=1 next build && node build-steps/write_headers.mjs",
     "preview": "python3 -m http.server 3000 --directory out --bind 127.0.0.1",
-    "lint": "eslint src checks build-steps",
+    "lint": "eslint src checks build-steps && node checks/names_and_links.mjs",
     "check:drawing": "node checks/check_drawing.mjs",
     "check:safety": "sh checks/safety.sh",
     "format": "prettier --write src checks build-steps"

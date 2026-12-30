@@ -375,13 +375,13 @@ footer a:hover {
 }
 
 /* In shorter windows, the details of what you picked take the place of the light and noise sliders. */
-@media (max-height: 960px) {
+@media (height < 960px) {
   .object-selected #tone-controls {
     display: none;
   }
 }
 
-@media (max-height: 720px) {
+@media (height < 720px) {
   .lab-column section + section {
     margin-top: 12px;
     padding-top: 12px;
@@ -497,7 +497,7 @@ footer a:hover {
   border-left: 0;
 }
 
-@media (max-height: 800px) {
+@media (height < 800px) {
   #detector-panel {
     line-height: 1.35;
     padding: 14px 20px;
@@ -594,14 +594,14 @@ footer a:hover {
 
 /* ---------- Narrower windows: fewer panels at once ---------- */
 
-@media (max-width: 1280px) {
+@media (width < 1280px) {
   [data-view='sight'] #detector-layout {
-    --picture: min(100vw - var(--space-left) - var(--edge), 100vh - var(--space-top) - var(--space-bottom) - 300px);
+    --picture: min(100vw - var(--space-left) - var(--edge), 100vh - var(--space-top) - var(--space-bottom) - 335px);
     grid-template: var(--picture) auto / var(--picture);
   }
 }
 
-@media (max-width: 1100px) {
+@media (width < 1100px) {
   .screens {
     --column: 270px;
   }
@@ -612,7 +612,7 @@ footer a:hover {
   }
 }
 
-@media (max-width: 760px) {
+@media (width < 768px) {
   header {
     grid-template-columns: 1fr auto;
   }

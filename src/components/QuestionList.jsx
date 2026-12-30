@@ -8,9 +8,9 @@ export default function QuestionList() {
   const [shownQuestion, setShownQuestion] = useState(QUESTIONS[1]);
 
   return (
-    <section id="questions" className="page-section three-columns">
+    <section id="questions" className="page-section grid">
+      <h2>What are you curious about?</h2>
       <div id="question-picture">
-        <h2>What are you curious about?</h2>
         <SightImage sightId={shownQuestion.sights[0]} size="large" />
       </div>
       <div id="question-list">

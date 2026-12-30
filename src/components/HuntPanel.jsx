@@ -1,5 +1,6 @@
 import { DEEP_FIELD, PLACES } from '@/explorer/places';
 import { useExplorer, useExplorerState } from './ExplorerContext';
+import LinkedText from './LinkedText';
 
 export default function HuntPanel() {
   const explorer = useExplorer();
@@ -90,7 +91,9 @@ function HuntResult({ hunt: { huntId, results, index } }) {
           <button onClick={() => explorer.moveInHunt(1)}>Next</button>
         </div>
       )}
-      <p>{results.length ? description : 'Nothing in this patch matches. Try another hunt.'}</p>
+      <p>
+        <LinkedText>{results.length ? description : 'Nothing in this patch matches. Try another hunt.'}</LinkedText>
+      </p>
     </section>
   );
 }
