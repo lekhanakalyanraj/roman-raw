@@ -83,6 +83,15 @@ float mitchell(float x) {
   return 0.;
 }
 
+// The camera's pixels are twice as wide as the archive's, so every second archive pixel can be a little brighter.
+// Enlarged, that shows as a fine grid. This curve weighs odd and even pixels equally, which cancels it exactly.
+float evenOut(float x) {
+  return abs(x) < 2. ? .25 + .25 * cos(x * 1.5707963) : 0.;
+}
+
+float sharpness; // 1: zoomed out, keep every detail. 0: enlarged, no grid. Set in main()
+float fineWeightAt(float x) { return mix(evenOut(x), mitchell(x), sharpness); }
+
 // Brightness here, averaged two ways: x keeps all the detail, y is much wider and far less noisy.
 // The archive's pixels are half the size of the camera's, so noise comes in clumps a few pixels wide.
 // The wide average has to be wider than those clumps. It reads every second pixel, to stay fast.
@@ -94,15 +103,16 @@ vec2 smoothBrightness(isampler2D tile, vec2 position) {
     int stored = storedAt(tile, pixel);
     if (!isUsable(stored)) continue;
     vec2 offset = vec2(pixel) - position;
-    float weight = mitchell(offset.x) * mitchell(offset.y);
+    float weight = fineWeightAt(offset.x) * fineWeightAt(offset.y);
     fineTotal += fillOverexposed(stored) * weight; fineWeight += weight;
   }
-  for (int y = -1; y <= 2; y++) for (int x = -1; x <= 2; x++) {
+  for (int y = -2; y <= 3; y++) for (int x = -2; x <= 3; x++) {
     ivec2 pixel = evenCorner + 2 * ivec2(x, y);
+    vec2 offset = vec2(pixel) - position;
+    float weight = max(0., 1. - dot(offset, offset) / 36.); // reaches zero 6 pixels away, so no sample is cut off
+    if (weight == 0.) continue;
     int stored = storedAt(tile, pixel);
     if (!isUsable(stored)) continue;
-    vec2 offset = vec2(pixel) - position;
-    float weight = max(0., 1. - dot(offset, offset) / 16.); // reaches zero 4 pixels away, so no sample is cut off
     weight *= weight;
     wideTotal += fillOverexposed(stored) * weight; wideWeight += weight;
   }
@@ -131,9 +141,13 @@ float clarityOf(vec4 light, vec4 isOn) {
   return max(together, strongest * .7) / noiseLevel;
 }
 
+const float FADE_RANGE = 2.;       // higher: faint light fades sooner
+const float COLOUR_STRENGTH = .78; // full strength looks like neon: real light in these filters overlaps
+
 float average(vec3 colour) { return (colour.r + colour.g + colour.b) / 3.; }
 
 void main() {
+  sharpness = smoothstep(.35, .9, abs(dFdx(tilePosition.x)) * tileSize); // archive pixels per screen pixel
   ivec2 pixel = ivec2(tilePosition * tileSize);
   bool empty = storedAt(filter0, pixel) == NO_DATA && storedAt(filter1, pixel) == NO_DATA
             && storedAt(filter2, pixel) == NO_DATA && storedAt(filter3, pixel) == NO_DATA;
@@ -157,6 +171,7 @@ void main() {
   float keepDetail = rawPixels > .5 ? 1. : mix(1., smoothstep(2., 12., clarity), detail);
   vec3 colour = mixFilters(mix(wide, fine, keepDetail) * scale);
   float intensity = average(colour);
+  float wideIntensity = average(mixFilters(wide * scale)); // the same, from the calm average only
 
   float faintest = noiseCut * average(mixFilters(scale));
 
@@ -167,12 +182,17 @@ void main() {
   if (brightnessShare > 0. && hasWideFilter) {
     float colourShare = max(0., 1. - brightnessShare);
     intensity = intensity * colourShare + mix(wide.z, fine.z, keepDetail) * brightnessScale * brightnessShare;
+    wideIntensity = wideIntensity * colourShare + wide.z * brightnessScale * brightnessShare;
     faintest = faintest * colourShare + noiseCut * brightnessScale * brightnessShare;
   }
   intensity = max(0., intensity);
 
-  // Fade out light too faint to trust, gently, so nothing gets a hard edge.
-  if (faintest > 0.) intensity *= smoothstep(.2, 2.2, intensity / faintest);
+  // Fade out light too faint to trust. The calm average decides, over a long range: judged pixel by pixel,
+  // the soft outskirts of a galaxy break up into crumbs.
+  if (faintest > 0.) {
+    float trust = (rawPixels > .5 ? intensity : max(0., wideIntensity)) / faintest;
+    intensity *= trust * trust / (trust * trust + FADE_RANGE);
+  }
 
   // A colour needs more light than a shape does. Take it from the wider average until the light is
   // strong, and fade to grey where it is too faint to say what colour it is.
@@ -181,6 +201,7 @@ void main() {
     colour = mix(vec3(max(0., average(colour))), colour, smoothstep(.7, 3.5, colourClarity));
   }
   colour = max(vec3(0.), colour);
+  if (rawPixels < .5) colour = mix(vec3(average(colour)), colour, COLOUR_STRENGTH);
   float colourLight = average(colour);
   colour /= colourLight + 1e-9;
   // Light in the wide filter with next to none in the others has no known colour: show it grey, never as a black hole.

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { exposurePage } from '@/archive';
 import { NARROW_WINDOW, prefersReducedMotion } from '@/browser';
 import { loadScan } from '@/views/loadScan';
@@ -28,7 +28,7 @@ function formatTime(archiveTime) {
   return `${time.toLocaleString('en-GB', date)} UTC`;
 }
 
-/** Replay of one real survey scan. Starts by itself when opened. */
+/** Replay of one real survey scan. Starts by itself. In its own tab it carries on from last time. */
 export default function ScanView({ showControls }) {
   const scan = useLoaded(loadScan);
   if (!scan) return showControls && <LoadingMessage />;
@@ -49,21 +49,29 @@ function ScanReplay({ scan, showControls }) {
   const painter = useRef(null);
   const windowSize = useWindowSize();
   const total = scan.exposures.length;
-  const [exposureNumber, setExposureNumber] = useState(() => (prefersReducedMotion() ? total : 1));
+  const readyCount = useSyncExternalStore(scan.subscribe, scan.getReadyCount);
+  const [lastVisit] = useState(() => (showControls ? explorer.recall('scan') : null));
+  const [exposureNumber, setExposureNumber] = useState(
+    () => lastVisit?.exposureNumber ?? (prefersReducedMotion() ? total : 1),
+  );
+  const shownNumber = Math.min(exposureNumber, readyCount); // 0 until the first picture arrives
   const [isPlaying, setIsPlaying] = usePlayback({
-    startsPlaying: !prefersReducedMotion(),
+    startsPlaying: lastVisit?.isPlaying ?? !prefersReducedMotion(),
     frameMs: FRAME_MS,
     isAtEnd: exposureNumber >= total,
-    showNext: () => setExposureNumber(number => number + 1),
+    showNext: () => setExposureNumber(number => (number < readyCount ? number + 1 : number)), // waits for the picture
   });
 
+  useEffect(() => explorer.remember('scan', { exposureNumber, isPlaying }), [explorer, exposureNumber, isPlaying]);
+
   useEffect(() => {
+    if (!shownNumber) return;
     painter.current ??= createScanPainter(canvas.current, scan, explorer.deepField.center, findSpaceBesideStory);
-    painter.current.draw(exposureNumber);
-  }, [scan, explorer, exposureNumber, windowSize]);
+    painter.current.draw(shownNumber);
+  }, [scan, explorer, shownNumber, windowSize]);
 
   const isOverDeepField = ({ nativeEvent }) =>
-    painter.current.isOverDeepField(nativeEvent.offsetX, nativeEvent.offsetY);
+    painter.current?.isOverDeepField(nativeEvent.offsetX, nativeEvent.offsetY);
 
   function togglePlaying() {
     if (!isPlaying && exposureNumber >= total) setExposureNumber(1);
@@ -78,7 +86,7 @@ function ScanReplay({ scan, showControls }) {
         ref={canvas}
         aria-label="Replay of the Nancy Grace Roman Space Telescope's scan"
         onPointerMove={event => (event.currentTarget.style.cursor = isOverDeepField(event) ? 'pointer' : 'default')}
-        onClick={event => isOverDeepField(event) && explorer.openView('lab')}
+        onClick={event => isOverDeepField(event) && explorer.openViewAndUrl('lab')}
       />
       {showControls && (
         <section className="panel bottom-dock" aria-label="Scan controls">
@@ -95,6 +103,7 @@ function ScanReplay({ scan, showControls }) {
             }}
           />
           <p>
+            {shownNumber < exposureNumber && 'Loading the frames… '}
             Exposure {exposureNumber} of {total}, {formatTime(scan.exposures[exposureNumber - 1].startTime)}. Eighteen
             detectors open together for nearly five minutes.{' '}
             <OutsideLink href={exposurePage(scan.exposures[exposureNumber - 1].pictureName)}>

@@ -6,7 +6,7 @@ import { useLoaded, usePlayback, useWindowSize } from './hooks';
 
 const FRAME_MS = 420;
 
-/** The raw detector. `cosmicRay` is the number of the cosmic ray to open on, or null. */
+/** The raw detector. `cosmicRay` is the number of the cosmic ray to open on, or null to carry on from last time. */
 export default function DetectorView({ cosmicRay, showControls }) {
   const { ramp: detector } = useExplorer().deepField;
   const counts = useLoaded(loadReadings);
@@ -21,12 +21,14 @@ function DetectorReadings({ detector, counts, cosmicRay, showControls }) {
   const painter = useRef(null);
   const windowSize = useWindowSize();
 
-  const [cosmicRayNumber, setCosmicRayNumber] = useState(cosmicRay ?? -1);
+  const explorer = useExplorer();
+  const [lastVisit] = useState(() => (cosmicRay === null ? explorer.recall('detector') : null));
+  const [cosmicRayNumber, setCosmicRayNumber] = useState(cosmicRay ?? lastVisit?.cosmicRayNumber ?? -1);
   const openingRay = cosmicRay === null ? null : cosmicRays[cosmicRay];
-  const [reading, setReading] = useState(openingRay?.k ?? lastReading);
-  const [onlyNewLight, setOnlyNewLight] = useState(Boolean(openingRay));
+  const [reading, setReading] = useState(openingRay?.k ?? lastVisit?.reading ?? lastReading);
+  const [onlyNewLight, setOnlyNewLight] = useState(lastVisit?.onlyNewLight ?? Boolean(openingRay));
   const [pixel, setPixel] = useState(() =>
-    openingRay ? findStruckPixel(counts, size, openingRay) : detector.target.map(Math.round),
+    openingRay ? findStruckPixel(counts, size, openingRay) : (lastVisit?.pixel ?? detector.target.map(Math.round)),
   );
   const [isPlaying, setIsPlaying] = usePlayback({
     startsPlaying: false,
@@ -34,6 +36,11 @@ function DetectorReadings({ detector, counts, cosmicRay, showControls }) {
     isAtEnd: reading >= lastReading,
     showNext: () => setReading(number => number + 1),
   });
+
+  useEffect(
+    () => explorer.remember('detector', { cosmicRayNumber, reading, onlyNewLight, pixel }),
+    [explorer, cosmicRayNumber, reading, onlyNewLight, pixel],
+  );
 
   useEffect(() => {
     painter.current ??= createDetectorPainter(canvas.current, size);

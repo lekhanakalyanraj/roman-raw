@@ -12,11 +12,19 @@ export function addStartScreen(explorer) {
   function startOpeningDive() {
     const { size, target } = sky.field;
     const fillsWindow = (Math.max(innerWidth, innerHeight) / size) * 1.04;
-    sky.setCamera(size / 2, size / 2, fillsWindow);
+    const camera = explorer.recall('start')?.camera ?? [size / 2, size / 2, fillsWindow]; // carry on, or begin
+    sky.setCamera(...sky.cameraInsideField(camera[0], camera[1], Math.max(camera[2], fillsWindow)));
     if (prefersReducedMotion()) return;
     const closer = sky.cameraInsideField(...target, fillsWindow * 1.7);
     sky.flyTo(...closer, 40000, { keepsWindowFull: true });
   }
+
+  /** Called on the way out, so coming back is not starting again. */
+  explorer.rememberStartScreen = () => {
+    const isAtOpeningPlace = explorer.getState().placeId === OPENING_PLACE;
+    const camera = isAtOpeningPlace ? [sky.centreX, sky.centreY, sky.zoom] : null;
+    explorer.remember('start', { scrollY, camera });
+  };
 
   explorer.showStartScreen = () => {
     explorer.showStage('sky');

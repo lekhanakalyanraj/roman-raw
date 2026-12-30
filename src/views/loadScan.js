@@ -3,18 +3,45 @@ import { loadJson } from '@/browser';
 
 let loading = null;
 
-/** Downloaded once. Returns { exposures, contactSheets }. */
-export const loadScan = () => (loading ??= load());
+/**
+ * Downloaded once. Ready as soon as the list of exposures is: the pictures keep arriving after that.
+ * Returns { exposures, contactSheets, getReadyCount, subscribe }.
+ */
+export function loadScan() {
+  loading ??= load().catch(error => {
+    loading = null; // so the next visit tries again
+    throw error;
+  });
+  return loading;
+}
 
 async function load() {
   const exposures = (await loadJson('/data/scan.json')).map(readExposure);
+  const subscribers = new Set();
+  const hasArrived = exposures.map(() => false);
+  let readyCount = 0; // how many can be shown, counting from the first without a gap
+
   const contactSheets = exposures.map((_, i) => {
     const image = new Image();
     image.src = `/data/scan/${String(i).padStart(2, '0')}.webp`;
+    const markAsArrived = () => {
+      hasArrived[i] = true;
+      while (hasArrived[readyCount]) readyCount++;
+      for (const notify of subscribers) notify();
+    };
+    image.decode().then(markAsArrived, markAsArrived); // a missing sheet is drawn as plain squares
     return image;
   });
-  await Promise.all(contactSheets.map(image => image.decode().catch(() => {}))); // a missing sheet is drawn as plain squares
-  return { exposures, contactSheets };
+
+  return {
+    exposures,
+    contactSheets,
+    getReadyCount: () => readyCount,
+    subscribe(notify) {
+      subscribers.add(notify);
+      return () => subscribers.delete(notify);
+    },
+  };
 }
 
 /** scan.json uses short names. Each detector's outline is four corners: [[ra, dec], ...]. */

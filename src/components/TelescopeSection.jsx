@@ -1,3 +1,4 @@
+import { preloadOnPoint } from '@/views/preload';
 import { useExplorer } from './ExplorerContext';
 import SightImage from './SightImage';
 
@@ -15,7 +16,9 @@ export default function TelescopeSection() {
           <p className="reading-text">
             Eighteen detectors, 96 exposures, one pass on 25 December 2026. They land here in the order they were taken.
           </p>
-          <button onClick={() => explorer.openViewAndUrl('scan')}>Replay the scan</button>
+          <button onClick={() => explorer.openViewAndUrl('scan')} {...preloadOnPoint('scan')}>
+            Replay the scan
+          </button>
         </article>
         <article>
           <SightImage sightId="hit" size="large" />
@@ -23,7 +26,9 @@ export default function TelescopeSection() {
           <p className="reading-text">
             Fifteen raw readings of one exposure. Broken pixels and cosmic ray hits are still in.
           </p>
-          <button onClick={() => explorer.openViewAndUrl('detector')}>Open the detector</button>
+          <button onClick={() => explorer.openViewAndUrl('detector')} {...preloadOnPoint('detector')}>
+            Open the detector
+          </button>
         </article>
       </div>
     </section>

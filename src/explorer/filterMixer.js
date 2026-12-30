@@ -4,13 +4,14 @@ import { WIDE_FILTER } from '@/filters';
 import { DEEP_FIELD, PLACES } from './places';
 
 export const HIGHEST_GAIN = 2;
-const COLOUR_GAIN = [1.15, 1, 1, 1];
+const COLOUR_GAIN = [1.08, 1, 1, 1];
+// Equal light in every filter comes out as a slightly warm white, as in NASA's own pictures.
 const COLOUR_MIX = [
   // red, green, blue for each slot
   [0.12, 0.3, 1],
   [0.12, 0.9, 0.2],
   [0.6, 0.6, 0.6],
-  [1, 0.16, 0.06],
+  [1.17, 0.16, 0.06],
 ];
 
 export function addFilterMixer(explorer) {

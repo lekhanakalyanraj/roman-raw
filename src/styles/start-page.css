@@ -27,7 +27,8 @@ body:has(#start-page) {
 
 /* Every section uses these 12 columns, so everything lines up from top to bottom.
    Space says what belongs together: --near inside a group, --between groups, --section between sections. */
-#start-page {
+#start-page,
+#about-page {
   --gap: 20px;
   --near: 12px;
   --between: 40px;
@@ -338,6 +339,28 @@ body:has(#start-page) {
   margin-top: 8px;
 }
 
+/* ---------- About: one screen, the same grid ---------- */
+
+#about-page {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  overflow: auto;
+  padding-block: calc(var(--header-height) + 60px) var(--between);
+}
+
+#about-page .statement {
+  margin-bottom: 80px;
+}
+
+#about-page .text-row {
+  margin-bottom: var(--between);
+}
+
+#about-page > button {
+  font-size: 13px;
+}
+
 /* ---------- Page footer ---------- */
 
 #page-footer {
@@ -419,7 +442,8 @@ body:has(#start-page) {
 }
 
 @media (width < 1100px) {
-  #start-page {
+  #start-page,
+  #about-page {
     --section: 96px;
   }
 
@@ -440,7 +464,8 @@ body:has(#start-page) {
 }
 
 @media (width < 768px) {
-  #start-page {
+  #start-page,
+  #about-page {
     --section: 72px;
   }
 

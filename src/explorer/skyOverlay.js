@@ -68,10 +68,7 @@ export function addSkyOverlay(explorer) {
   function saveCameraInUrl() {
     clearTimeout(saveUrlTimer);
     saveUrlTimer = setTimeout(() => {
-      const { view, placeId } = explorer.getState();
-      if (view !== 'lab') return;
-      const camera = [sky.centreX.toFixed(0), sky.centreY.toFixed(0), sky.zoom.toFixed(3)];
-      history.replaceState(null, '', `#${[placeId, ...camera].join(',')}`);
+      if (explorer.getState().view === 'lab') history.replaceState(null, '', `#${explorer.labAddress()}`);
     }, 300);
   }
 

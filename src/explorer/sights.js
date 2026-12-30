@@ -147,5 +147,5 @@ export function addSights(explorer) {
     explorer.pushUrl(sightId);
   };
 
-  explorer.openSightInLab = () => explorer.openView(SIGHTS[explorer.getState().sightId].stage ?? 'lab');
+  explorer.openSightInLab = () => explorer.openViewAndUrl(SIGHTS[explorer.getState().sightId].stage ?? 'lab');
 }

@@ -9,6 +9,8 @@ const MAX_ZOOM_RAW_PIXELS = 40;
 const TILE_FADE_MS = 260;
 const MAX_REQUESTS = 6;
 const MAX_TILES_KEPT = 150;
+const EARLIER_PLACES_KEPT = 2;
+const TILES_KEPT_PER_EARLIER_PLACE = 24; // about one screen, sharp
 const COLOUR_FADE_MS = 260;
 
 /**
@@ -27,6 +29,7 @@ export class SkyViewer {
     this.setUpGraphics();
 
     this.tiles = new Map();
+    this.earlierPlaces = new Map(); // tiles of the last few places, so going back shows them at once
     this.queue = [];
     this.arrivedTiles = [];
     this.activeRequests = 0;
@@ -162,14 +165,30 @@ export class SkyViewer {
    * @param slotBalance brightness correction for each slot
    */
   setField({ field, tilePath, slots, slotBalance, referenceNoise }) {
-    for (const tile of this.tiles.values()) this.freeTile(tile);
-    this.tiles.clear();
+    this.keepTilesForLater();
+    const placeKey = `${tilePath} ${slots}`;
+    this.tiles = this.earlierPlaces.get(placeKey) ?? new Map();
+    this.earlierPlaces.delete(placeKey);
+    this.placeKey = placeKey;
     this.queue = [];
     this.arrivedTiles = [];
     this.fieldVersion++;
     this.stopMoving();
     Object.assign(this, { field, tilePath, slots, slotBalance, referenceNoise });
     this.redraw();
+  }
+
+  /** Set the current place's newest tiles aside, and free the rest. */
+  keepTilesForLater() {
+    const loaded = [...this.tiles.values()].filter(tile => tile.textures).sort((a, b) => b.lastUsedAt - a.lastUsedAt);
+    loaded.slice(TILES_KEPT_PER_EARLIER_PLACE).forEach(tile => this.freeTile(tile));
+    const kept = loaded.slice(0, TILES_KEPT_PER_EARLIER_PLACE);
+    if (kept.length) this.earlierPlaces.set(this.placeKey, new Map(kept.map(tile => [tile.key, tile])));
+    if (this.earlierPlaces.size > EARLIER_PLACES_KEPT + 1) {
+      const [oldestKey, oldestTiles] = this.earlierPlaces.entries().next().value;
+      for (const tile of oldestTiles.values()) this.freeTile(tile);
+      this.earlierPlaces.delete(oldestKey);
+    }
   }
 
   /** Show the whole field. */

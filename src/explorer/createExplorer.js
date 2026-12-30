@@ -20,7 +20,7 @@ import { addStartScreen } from './startScreen';
 import { addWandering } from './wandering';
 
 const INITIAL_STATE = {
-  view: 'start', // start, sight, lab, scan or detector: which panels show
+  view: 'start', // start, sight, lab, scan, detector or about: which panels show
   stage: 'sky', // sky, scan or detector: what fills the window behind them
   stageVisit: { number: 0, cosmicRay: null }, // a new number restarts the scan or detector view
   controlsHidden: false,
@@ -50,6 +50,7 @@ export function createExplorer({ canvas, overlayCanvas, deepField, compactCatalo
   let state = INITIAL_STATE;
   const subscribers = new Set();
   const listeners = new AbortController();
+  const memory = new Map();
 
   const explorer = {
     getState: () => state,
@@ -61,6 +62,10 @@ export function createExplorer({ canvas, overlayCanvas, deepField, compactCatalo
       subscribers.add(notify);
       return () => subscribers.delete(notify);
     },
+
+    /** What a screen was showing, so it can carry on from there next time. */
+    remember: (screen, value) => void memory.set(screen, value),
+    recall: screen => memory.get(screen) ?? null,
 
     deepField, // the patch of sky with a full object catalogue
     otherPlaces, // every other place in PLACES

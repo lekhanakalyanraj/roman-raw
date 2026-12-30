@@ -5,7 +5,13 @@ import { fetchInt16 } from '@/sky/unpackInt16';
 let loading = null;
 
 /** Every reading, one after another. Downloaded once. */
-export const loadReadings = () => (loading ??= fetchInt16('/data/ramp.bin'));
+export function loadReadings() {
+  loading ??= fetchInt16('/data/ramp.bin').catch(error => {
+    loading = null; // so the next visit tries again
+    throw error;
+  });
+  return loading;
+}
 
 export const countAt = (counts, size, reading, x, y) => counts[reading * size * size + y * size + x];
 

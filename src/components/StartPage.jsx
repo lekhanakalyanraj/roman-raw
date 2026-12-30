@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react';
 import { useExplorer } from './ExplorerContext';
 import FalseColourSection from './FalseColourSection';
 import { GENERAL_CREDIT } from './Footer';
@@ -9,6 +10,11 @@ import TelescopeSection from './TelescopeSection';
 
 /** The start page. The live sky fills the first window, and the page slides over it as you scroll. */
 export default function StartPage() {
+  const explorer = useExplorer();
+  useLayoutEffect(() => {
+    scrollTo(0, explorer.recall('start')?.scrollY ?? 0); // back where you left off
+  }, [explorer]);
+
   return (
     <div id="start-page">
       <Hero />

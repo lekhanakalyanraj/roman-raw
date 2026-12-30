@@ -1,3 +1,4 @@
+import AboutPage from './AboutPage';
 import DetectorView from './DetectorView';
 import { useExplorerState } from './ExplorerContext';
 import FilterMixer from './FilterMixer';
@@ -35,6 +36,7 @@ export default function Screens() {
 
       <Header />
       {view === 'start' && <StartPage />}
+      {view === 'about' && <AboutPage />}
       {view === 'sight' && <SightPanel />}
       {isWandering && <WanderPanel />}
       {showsLabPanels && !controlsHidden && <HuntPanel />}
@@ -45,7 +47,7 @@ export default function Screens() {
           {showsCard && <ObjectCard />}
         </div>
       )}
-      {view !== 'start' && <Footer />}
+      {view !== 'start' && view !== 'about' && <Footer />}
     </div>
   );
 }

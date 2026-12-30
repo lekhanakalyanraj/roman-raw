@@ -9,15 +9,17 @@ export const DEEP_FIELD = 'patch';
 /**
  * `faintLight` and `hideNoise` are the starting positions of the two tone sliders. If you change faintLight a lot,
  * change FAINT_LIGHT in data/build_sight_previews.py too.
+ * `whiteBalance` (shortest wavelength first) is for places whose brightest light is stars, not galaxies: it makes
+ * the typical galaxy white. The numbers are measured from the place's own galaxies.
  */
 export const PLACES = {
-  [DEEP_FIELD]: { name: 'A patch of deep space', faintLight: 52, hideNoise: 30 },
+  [DEEP_FIELD]: { name: 'A patch of deep space', faintLight: 49, hideNoise: 24 },
   orion: { name: 'Orion Nebula', faintLight: 50, hideNoise: 0 },
   centre: { name: 'Centre of the Milky Way', faintLight: 50, hideNoise: 0 },
   m13: { name: 'Star cluster M13', faintLight: 50, hideNoise: 0 },
   ngc1433: { name: 'Spiral galaxy NGC 1433', faintLight: 50, hideNoise: 0 },
   fornax: { name: 'Galaxy Fornax A', faintLight: 20, hideNoise: 0 },
-  abell: { name: 'Galaxy cluster Abell 3128', faintLight: 52, hideNoise: 30 },
+  abell: { name: 'Galaxy cluster Abell 3128', faintLight: 42, hideNoise: 22, whiteBalance: [0.87, 1.05, 1.12] },
 };
 
 export function addPlaces(explorer) {
@@ -49,7 +51,9 @@ export function addPlaces(explorer) {
       .sort();
     const wide = field.bands[WIDE_FILTER] ? WIDE_FILTER : null;
     const brightLevel = filter => field.bands[filter].p99;
-    const balance = filter => (filter ? brightLevel(green) / brightLevel(filter) : 0);
+    const whiteBalance = PLACES[placeId].whiteBalance ?? [1, 1, 1];
+    const correction = filter => whiteBalance[[blue, green, red].indexOf(filter)] ?? 1; // none for the wide filter
+    const balance = filter => (filter ? (brightLevel(green) / brightLevel(filter)) * correction(filter) : 0);
     sky.setField({
       field,
       tilePath: placeTiles(placeId),
