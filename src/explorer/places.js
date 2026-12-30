@@ -10,15 +10,21 @@ export const DEEP_FIELD = 'patch';
  * `faintLight` and `hideNoise` are the starting positions of the two tone sliders. If you change faintLight a lot,
  * change FAINT_LIGHT in data/build_sight_previews.py too.
  * `whiteBalance` (shortest wavelength first) is for places whose brightest light is stars, not galaxies: it makes
- * the typical galaxy white. The numbers are measured from the place's own galaxies.
+ * the typical galaxy white. Abell's numbers are measured from its own galaxies. The Cosmic Cliffs' are chosen by eye:
+ * glowing gas floods the shortest wavelength there and hides the wall. Its story says so.
  */
 export const PLACES = {
   [DEEP_FIELD]: { name: 'A patch of deep space', faintLight: 49, hideNoise: 24 },
   orion: { name: 'Orion Nebula', faintLight: 50, hideNoise: 0 },
+  cliffs: { name: 'Cosmic Cliffs, Carina Nebula', faintLight: 45, hideNoise: 0, whiteBalance: [0.3, 1, 1.1] },
   centre: { name: 'Centre of the Milky Way', faintLight: 50, hideNoise: 0 },
+  arches: { name: 'Arches cluster', faintLight: 50, hideNoise: 0 },
   m13: { name: 'Star cluster M13', faintLight: 50, hideNoise: 0 },
+  ngc1916: { name: 'Star cluster NGC 1916', faintLight: 50, hideNoise: 0 },
+  ngc300: { name: 'Spiral galaxy NGC 300', faintLight: 26, hideNoise: 0 },
   ngc1433: { name: 'Spiral galaxy NGC 1433', faintLight: 50, hideNoise: 0 },
   fornax: { name: 'Galaxy Fornax A', faintLight: 20, hideNoise: 0 },
+  ngc1317: { name: 'Spiral galaxy NGC 1317', faintLight: 20, hideNoise: 0 },
   abell: { name: 'Galaxy cluster Abell 3128', faintLight: 42, hideNoise: 22, whiteBalance: [0.87, 1.05, 1.12] },
 };
 

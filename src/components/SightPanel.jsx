@@ -9,7 +9,7 @@ import SourceLinks from './SourceLinks';
 
 export default function SightPanel() {
   const sightId = useExplorerState(state => state.sightId);
-  return <SightStory key={sightId} sightId={sightId} />; // a new key closes "How do we know?" for the next sight
+  return <SightStory key={sightId} sightId={sightId} />; // a new key closes the opened parts for the next sight
 }
 
 function sourcesFor({ stage, place }, { deepField, otherPlaces }) {
@@ -32,7 +32,13 @@ function SightStory({ sightId }) {
       <p id="sight-text">
         <LinkedText>{sight.text}</LinkedText>
       </p>
-      <details id="sight-how">
+      <details className="sight-more">
+        <summary>Try this</summary>
+        <p>
+          <LinkedText>{sight.tryThis}</LinkedText>
+        </p>
+      </details>
+      <details className="sight-more">
         <summary>How do we know?</summary>
         <p>
           <LinkedText>{sight.howWeKnow}</LinkedText>
@@ -44,6 +50,12 @@ function SightStory({ sightId }) {
         )}
         <p>
           Archive files: <SourceLinks sources={sourcesFor(sight, explorer)} />
+        </p>
+      </details>
+      <details className="sight-more">
+        <summary>What’s wrong with this picture?</summary>
+        <p>
+          <LinkedText>{sight.flaws}</LinkedText>
         </p>
       </details>
       <h3>Where next?</h3>

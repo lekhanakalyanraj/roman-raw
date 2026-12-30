@@ -12,5 +12,6 @@ export const FILTERS = {
   f129: { name: 'F129', microns: 1.29, colour: '#46cf62' },
   f146: { name: 'F146', microns: 1.46, colour: '#cfc9dc' },
   f158: { name: 'F158', microns: 1.58, colour: '#46cf62' },
+  f184: { name: 'F184', microns: 1.84, colour: '#ff5a44' },
   f213: { name: 'F213', microns: 2.13, colour: '#ff5a44' },
 };

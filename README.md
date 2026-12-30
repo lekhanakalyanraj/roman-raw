@@ -6,8 +6,8 @@
 
 New space telescope data is public, but it arrives as large science files that most people will never open. Roman Raw turns it into a sky anyone can wander through. The browser receives brightness measurements, not pictures, and draws them live on the graphics card.
 
-- **Start**: a full-screen sky, five questions and thirteen stories, with sources
-- **Lab**: seven places to zoom into, with a mixer for the infrared filters
+- **Start**: a full-screen sky, five questions and eighteen stories, each with sources, its flaws and something to try
+- **Lab**: twelve places to zoom into, with a mixer for the infrared filters
 - **Scan**: a replay of 96 exposures from one day of the telescope's work
 - **Detector**: the camera's own readings, before any cleaning
 

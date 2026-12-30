@@ -74,21 +74,25 @@ footer a:hover {
   margin-bottom: 14px;
 }
 
-#sight-how {
+.sight-more {
   line-height: 1.55;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
-#sight-how summary {
+.sight-more + h3 {
+  margin-top: 20px;
+}
+
+.sight-more summary {
   text-transform: uppercase;
   font-weight: 500;
 }
 
-#sight-how a {
+.sight-more a {
   overflow-wrap: anywhere;
 }
 
-#sight-how p {
+.sight-more p {
   margin-top: 8px;
 }
 
