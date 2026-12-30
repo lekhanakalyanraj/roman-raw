@@ -1,20 +1,60 @@
 # Roman Raw
 
-**Explore the [Nancy Grace Roman Space Telescope](https://science.nasa.gov/mission/roman-space-telescope/)'s own data.**
+**Explore the [Nancy Grace Roman Space Telescope](https://science.nasa.gov/mission/roman-space-telescope/)'s own data, in your browser.**
 
-See the sky with the telescope's own measurements. Your browser receives brightness values, not pictures, and draws them live.
+### [Open the live site](https://roman-raw.lekhanaclicks.workers.dev)
 
-- **Start**: a full-screen sky, five questions and thirteen stories
-- **Lab**: seven places on the sky, and the filters they were seen through
-- **Scan**: one day of the telescope's work
-- **Detector**: the raw camera feed, cosmic rays included
+[![A group of galaxies bending the light of one far behind it into an arc](public/data/sights/large/lens.webp)](https://roman-raw.lekhanaclicks.workers.dev/#lens)
 
-It needs a computer screen. Phones show a message instead.
+New space telescope data is public, but it arrives as large science files that most people will never open. Roman Raw turns it into a sky anyone can wander through. The browser receives brightness measurements, not pictures, and draws them live on the graphics card.
 
-## Run it
-You need Node 20.9 or newer.
+- **Start**: a full-screen sky, five questions and thirteen stories, with sources
+- **Lab**: seven places to zoom into, with a mixer for the infrared filters
+- **Scan**: a replay of 96 exposures from one day of the telescope's work
+- **Detector**: the camera's own readings, before any cleaning
+
+It is made for computer screens. Phones show a message instead.
+
+## Engineering highlights
+
+| Problem | What I built |
+|---|---|
+| Zooming through 284 million measurements without waiting | Tiles at several levels of sharpness, like an online map. Three web workers fetch and unpack them, so movement never waits |
+| Showing data, not a finished photo | A WebGL 2 shader reads 16-bit brightness values and does the colour, contrast and noise smoothing live, so every slider responds at once |
+| Seams, broken pixels and overexposed stars | Tiles share borders with their neighbours. Broken pixels are skipped and star centres are filled in, and the Lab can switch that off |
+| A slow first visit to Scan | I traced it to hidden downloads competing for the connection, then paused them. The first picture went from 2 to 6 seconds, sometimes much longer, to about 2 |
+| Running safely and for free | A static site with no server, database, accounts or tracking. The build writes a strict Content Security Policy that allows each inline script by its hash |
+| Being trustworthy | Distances, ages and masses link to published sources, uncertain ones say so, and every screen links to the archive files behind it |
+
+**Built with:** JavaScript, React 19, Next.js 16 (static export), WebGL 2 and GLSL, Web Workers, Python and NumPy for preparing the data, Cloudflare Workers for hosting.
+
+**Tested with:** 19 drawing tests that compare rendered pixels with known answers, plus scans for secrets, unsafe code and vulnerable packages. I run these on my computer before each release.
+
+**In progress:** a daily Python job that finds new observations, picks promising objects, drafts captions from measured facts and checks them. It never publishes: a person approves everything. It is a working prototype and is not running on the live site.
+
+## How it fits together
 
 ```
+MAST, NASA's public archive
+   │   Python: download, measure, cut into tiles
+   ▼
+public/data/      brightness values, object lists, previews
+   │   fetched and unpacked by web workers
+   ▼
+src/sky/          draws the values with WebGL 2
+src/explorer/     what you can do: travel, zoom, search, open a story (no React)
+src/views/        draws the Scan and Detector screens
+src/components/   what you see: panels, buttons, pages (React)
+src/content/      every story, question and source
+```
+
+Good places to start reading: [`SkyViewer.js`](src/sky/SkyViewer.js) (tiles and camera), [`shaders.js`](src/sky/shaders.js) (brightness to colour), [`createExplorer.js`](src/explorer/createExplorer.js) (state and actions) and [`write_headers.mjs`](build-steps/write_headers.mjs) (security headers).
+
+## Run it
+
+You need Node 20.9 or newer, and Python 3 for the preview server.
+
+```bash
 npm ci
 npm run build
 npm run preview
@@ -22,17 +62,26 @@ npm run preview
 
 Then open http://localhost:3000.
 
+This repository holds what the live site needs. The data scripts, tests and daily job are kept separately, so `npm run lint` and the `check:` commands do not work here.
+
 ## Is it real?
-Yes. Every value comes from [MAST](https://archive.stsci.edu/missions-and-data/roman), [NASA](https://www.nasa.gov/)'s public archive, and each screen links to the exact files behind it.
 
-- **The colours are false.** Nearly all of this light is infrared, which eyes cannot see. Each filter is given a colour, blue for the shortest wavelength and red for the longest.
-- **The normal view is smoothed**, and light too faint to tell from noise fades to black. "Show raw archive pixels" in the Lab turns that off.
+Yes. The measurements come from [MAST](https://archive.stsci.edu/missions-and-data/roman), [NASA](https://www.nasa.gov/)'s public archive.
+
+- **The colours are false.** Nearly all of this light is infrared, which eyes cannot see. The shortest wavelength is shown blue and the longest red.
 - **The sky pictures are not raw camera data.** They start from the archive's calibrated, combined files. Only the Detector shows the camera's own readings.
-- **The background glow of the sky is subtracted.** Overexposed star centres hold no measurement, so they are filled in from their edges. The site's About page lists every change we make.
+- **They are processed.** The background glow is subtracted, noise is smoothed and overexposed star centres are filled in from their edges. The site's [About page](https://roman-raw.lekhanaclicks.workers.dev/#about) lists every change.
 
-Some comments in the code mention files in `data/*.py`, `docs/` or `checks/`. Those are working files and are not part of this repository.
+No astronomer has reviewed the site yet. If you spot a mistake, please open an issue.
+
+## Who made it
+
+I'm **Lekhana**, an AI full-stack engineer in Sydney. I designed and built Roman Raw in an evening and a morning, working with an AI coding agent, after a post about the telescope's new data made me curious.
+
+[Portfolio](https://www.lekhanakraj.com/) · [GitHub](https://github.com/lekhanakalyanraj)
 
 ## Credit
+
 Data: [NASA](https://www.nasa.gov/), [STScI](https://www.stsci.edu/), [MAST](https://archive.stsci.edu/). The telescope's data are in the public domain ([MAST data use policy](https://archive.stsci.edu/publishing/data-use)). Not affiliated with [NASA](https://www.nasa.gov/).
 
-Code: MIT. Typeface: Spline Sans Mono, SIL Open Font License.
+Code: [MIT](LICENSE). Typeface: Spline Sans Mono, SIL Open Font License.
